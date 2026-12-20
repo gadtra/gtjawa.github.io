@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAWA STUDIO v3.0 — Simple HTML + Python</title>
+  <title>JAWA STUDIO v4.2 — Editor Kode Bahasa Jawa (.jw)</title>
   <style>
     :root {
       --bg-app: #1e1e1e;
@@ -341,7 +341,7 @@
           <path d="M24 45 L30 44 L26 56 C23 57, 19 55, 19 52 L22 46 Z" fill="#6b3e1b" stroke="#e6c453" stroke-width="1.2" stroke-linejoin="round" />
         </svg>
         <span>JAWA STUDIO</span>
-        <span class="ext">v3.0 .jw</span>
+        <span class="ext">v4.2 .jw</span>
       </div>
 
       <div class="toolbar-actions">
@@ -373,7 +373,7 @@
 
       <section class="panel">
         <div class="panel-header">
-          <span>Editor (.jw — Python Asli + HTML Ketiplek)</span>
+          <span>Editor Bahasa Jawa v4 (.jw)</span>
           <span class="badge" id="editor-file-badge">app.jw</span>
         </div>
         <div class="tabs" id="tabs"></div>
@@ -396,20 +396,20 @@
       <section class="right-split">
         <div class="preview-pane">
           <div class="panel-header" style="background:#f3f4f6;color:#374151;border-bottom:1px solid #d1d5db;">
-            <span>Preview UI (HTML Ketiplek)</span>
+            <span>Preview UI (.jw)</span>
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="badge" style="background:#fff;color:#374151;border-color:#d1d5db;" id="route-badge">Route: /</span>
               <button class="btn" type="button" id="btn-toggle-fullscreen" style="padding:3px 9px;font-size:11px;background:#1e1e1e;color:#fff;border-color:#374151;">Layar Penuh</button>
             </div>
           </div>
           <div class="preview-body" id="preview-body">
-            <div class="preview-empty">Klik <strong>Jalankan</strong> untuk melihat hasil HTML &amp; Python.</div>
+            <div class="preview-empty">Klik <strong>Jalankan</strong> untuk melihat hasil kode bahasa Jawa (.jw).</div>
           </div>
         </div>
 
         <div class="console-pane">
           <div class="panel-header">
-            <span>Console (Python)</span>
+            <span>Console (.jw)</span>
             <button class="btn" type="button" id="btn-clear-console" style="padding:3px 8px;font-size:11px;">Clear</button>
           </div>
           <div class="console-body" id="console-body"></div>
@@ -418,7 +418,7 @@
     </main>
 
     <footer class="statusbar">
-      <span id="status-left">Ready • Jawa Studio v3.0 (Python + HTML)</span>
+      <span id="status-left">Ready • Jawa Studio v4.0 (Bahasa Jawa .jw)</span>
       <span id="status-right">Baris: 1 | Kolom: 1 | Folder: -</span>
     </footer>
 
@@ -434,177 +434,417 @@
   <div class="modal-backdrop" id="kamus-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>Panduan Sintaks v3.0 — Mirip Python &amp; HTML Ketiplek</span>
+        <span>Panduan Bahasa Pemrograman Jawa Studio v4.0 (.jw)</span>
         <button class="btn" type="button" id="btn-close-kamus" style="padding:4px 10px;">Tutup</button>
       </div>
       <div class="modal-body">
         <div class="rule-box">
-          <strong>Lebih Simple:</strong><br />
-          1. Bagian logika &amp; variabel pakai gaya <strong>Python asli</strong> (<code>x = 10</code>, <code>x += 5</code>, <code>if x &gt; 5:</code>, <code>for i in range(3):</code>, <code>def sapa(nama):</code>, <code>print(...)</code>).<br />
-          2. Bagian tampilan pakai <strong>HTML ketiplek</strong> (<code>&lt;div&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;style&gt;</code>, atribut <code>class</code>/<code>style</code>, dan interpolasi variabel <code>{nama_var}</code>).
+          <strong>Tutorial Lengkap Bahasa Pemrograman Jawa Studio v4.1 (.jw):</strong><br />
+          Setiap file <code>.jw</code> dibagi menjadi dua bagian:<br />
+          1. <strong>Bagian Logika &amp; Data (Atas):</strong> Variabel, daftar/kamus, fungsi (<code>def</code>), percabangan (<code>if/elif/else</code>), perulangan (<code>for/while</code>), dan fungsi bawaan (<code>cetak</code>, <code>ambil_nilai</code>, <code>isi_nilai</code>, <code>tampilkan</code>).<br />
+          2. <strong>Bagian Tampilan UI (Bawah):</strong> Dimulai saat muncul tag UI (seperti <code>&lt;gaya&gt;</code>, <code>&lt;kotak&gt;</code>, <code>&lt;judul&gt;</code>, <code>&lt;teks&gt;</code>, <code>&lt;pesan&gt;</code>, <code>&lt;tombol&gt;</code>, <code>&lt;masukan&gt;</code>, atau tag HTML ketiplek) dengan interpolasi <code>{variabel}</code> atau <code>{fungsi()}</code>.
         </div>
 
+        <h3 style="margin:14px 0 6px;color:#7cc4ff;font-size:14px;">1. Daftar Lengkap Tag UI Bahasa Jawa &amp; HTML Ketiplek + Kegunaan + Sintaks</h3>
         <div class="dict-grid">
           <div class="dict-card">
-            <h4>Bagian Python (Logika &amp; Data)</h4>
+            <h4>&lt;gaya&gt; ... &lt;/gaya&gt; (alias &lt;style&gt;)</h4>
             <ul>
-              <li><code>nama = "JawaCord"</code> / <code>total = 0</code></li>
-              <li><code>total += 1</code> / <code>a + b * 2</code></li>
-              <li><code>if total &gt;= 1:</code> ... <code>else:</code></li>
-              <li><code>for item in ["umum", "info"]:</code></li>
-              <li><code>def tambah_pesan():</code> ... <code>return ...</code></li>
-              <li><code>print("Halo", nama)</code></li>
+              <li><strong>Kegunaan:</strong> Menulis aturan CSS (warna, gradasi, tata letak, ukuran, hover) untuk komponen UI.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;gaya&gt; .teks-biru { color: #66c0f4; font-weight: 700; } &lt;/gaya&gt;</code></li>
             </ul>
           </div>
 
           <div class="dict-card">
-            <h4>Bagian HTML Ketiplek (UI)</h4>
+            <h4>&lt;kotak&gt; ... &lt;/kotak&gt; (alias &lt;div&gt;)</h4>
             <ul>
-              <li><code>&lt;style&gt;...&lt;/style&gt;</code> untuk CSS asli</li>
-              <li><code>&lt;div class="card" style="..."&gt;...&lt;/div&gt;</code></li>
-              <li><code>&lt;h1&gt;{nama}&lt;/h1&gt;</code> &amp; <code>&lt;p&gt;{pesan}&lt;/p&gt;</code></li>
-              <li><code>&lt;input id="inp_msg" placeholder="Tulis pesan..." /&gt;</code></li>
-              <li><code>&lt;button onclick="kirim()"&gt;Kirim&lt;/button&gt;</code></li>
-              <li>Semua tag &amp; atribut HTML standar bekerja langsung</li>
+              <li><strong>Kegunaan:</strong> Wadah blok/panel pembungkus layout atau bagian halaman.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;kotak kelas="panel" id="box1"&gt;Isi kotak&lt;/kotak&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;judul&gt; ... &lt;/judul&gt; (alias &lt;h2&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Menampilkan judul atau heading bagian/channel pada UI.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;judul kelas="judul-utama"&gt;{nama_app}&lt;/judul&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;teks&gt; ... &lt;/teks&gt; (alias &lt;p&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Menampilkan paragraf atau teks keterangan biasa.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;teks kelas="ket"&gt;Selamat datang di {channel_aktif}&lt;/teks&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;pesan&gt; ... &lt;/pesan&gt;</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Wadah khusus menampilkan feed/riwayat pesan obrolan atau notifikasi.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;pesan kelas="feed"&gt;{isi_channel()}&lt;/pesan&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;tombol&gt; ... &lt;/tombol&gt; (alias &lt;button&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Tombol interaktif yang menjalankan fungsi logika saat diklik.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;tombol kelas="btn" aksi="kirim_pesan()"&gt;Kirim&lt;/tombol&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;masukan&gt; (alias &lt;input&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Kotak input tempat pengguna mengetik nama, pesan, atau angka.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;masukan id="inp_pesan" tempat="Tulis pesan..." nilai="" /&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;daftar&gt; &amp; &lt;item&gt; (alias &lt;ul&gt; &amp; &lt;li&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Membuat daftar butir/list item di tampilan UI.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;daftar&gt;&lt;item&gt;Poin 1&lt;/item&gt;&lt;item&gt;Poin 2&lt;/item&gt;&lt;/daftar&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;baris&gt; &amp; &lt;kolom&gt; (alias &lt;tr&gt; &amp; &lt;td&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Menyusun baris dan sel kolom di dalam <code>&lt;table&gt;</code>.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;table&gt;&lt;baris&gt;&lt;kolom&gt;A1&lt;/kolom&gt;&lt;kolom&gt;B1&lt;/kolom&gt;&lt;/baris&gt;&lt;/table&gt;</code></li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>&lt;label&gt; &amp; &lt;ikon&gt; (alias &lt;span&gt;)</h4>
+            <ul>
+              <li><strong>Kegunaan:</strong> Teks inline kecil, badge status, atau ikon/simbol di dalam baris.</li>
+              <li><strong>Sintaks:</strong> <code>&lt;label kelas="badge"&gt;Online&lt;/label&gt; &lt;ikon&gt;#&lt;/ikon&gt;</code></li>
             </ul>
           </div>
         </div>
+
+        <h3 style="margin:16px 0 6px;color:#7cc4ff;font-size:14px;">2. Atribut Tag Bahasa Jawa &amp; Kegunaannya</h3>
+        <div class="dict-grid">
+          <div class="dict-card">
+            <h4>Atribut Interaksi &amp; Tampilan</h4>
+            <ul>
+              <li><code>kelas="..."</code> (alias <code>class="..."</code>): Menentukan nama kelas CSS.</li>
+              <li><code>aksi="fungsi()"</code> (alias <code>onclick="..."</code>): Menjalankan fungsi saat diklik.</li>
+              <li><code>tempat="..."</code> (alias <code>placeholder="..."</code>): Teks petunjuk di dalam input.</li>
+              <li><code>nilai="..."</code> (alias <code>value="..."</code>): Nilai awal input, mendukung <code>{variabel}</code>.</li>
+              <li><code>id="..."</code>: Identitas unik elemen untuk dibaca/diisi dengan <code>ambil_nilai</code> / <code>isi_nilai</code>.</li>
+            </ul>
+          </div>
+
+          <div class="dict-card">
+            <h4>Fungsi Bawaan &amp; Logika .jw</h4>
+            <ul>
+              <li><code>cetak(a, b)</code> / <code>print(a, b)</code>: Mencetak output ke panel Console.</li>
+              <li><code>ambil_nilai("id")</code> / <code>get_input("id")</code>: Mengambil teks dari input ber-<code>id</code>.</li>
+              <li><code>isi_nilai("id", teks)</code> / <code>set_input("id", teks)</code>: Mengisi nilai input ber-<code>id</code>.</li>
+              <li><code>tampilkan()</code> / <code>render()</code>: Merender ulang UI setelah data/variabel berubah.</li>
+              <li><code>panjang(x)</code> / <code>len(x)</code>, <code>teks(x)</code> / <code>str(x)</code>, <code>angka(x)</code> / <code>int(x)</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:16px 0 6px;color:#7cc4ff;font-size:14px;">3. Contoh Singkat Cara Menulis Kode .jw</h3>
+        <div class="dict-card">
+          <pre style="margin:0;font-family:var(--font-mono);font-size:12px;color:#e5e7eb;white-space:pre-wrap;">salam = "Halo dari Jawa Studio!"
+jumlah = 0
+
+def tambah_klik():
+    global jumlah
+    jumlah += 1
+    cetak(salam, "Klik ke-", jumlah)
+    tampilkan()
+
+&lt;gaya&gt;
+  .kartu { padding: 12px; border-radius: 10px; background: #1e293b; color: #fff; }
+&lt;/gaya&gt;
+&lt;kotak kelas="kartu"&gt;
+  &lt;judul&gt;{salam}&lt;/judul&gt;
+  &lt;teks&gt;Total klik: {jumlah}&lt;/teks&gt;
+  &lt;tombol aksi="tambah_klik()"&gt;Klik Saya&lt;/tombol&gt;
+&lt;/kotak&gt;</pre>
+        </div>
+      </div>
       </div>
     </div>
   </div>
 
   <script>
     const DEFAULT_CODE = `# ============================================================
-# JAWA STUDIO v3.0 - Python Mirip Asli + HTML Ketiplek
+# JAWA STUDIO v4.2 - Bahasa Pemrograman Jawa (.jw)
+# Tag Jawa (<kotak>, <judul>, <teks>, <pesan>, <tombol>, <masukan>)
+# + HTML Ketiplek + Gradasi Ala Logo Steam + Chat Per Channel
 # ============================================================
 
-# --- PYTHON: Variabel & State ---
-app_title = "JawaCord v3.0"
+nama_app = "JawaCord v4.2"
 channel_aktif = "#umum"
-pengirim_aktif = "Budi"
-pesan_terakhir = "Halo semua! Selamat datang di JawaCord."
-total_pesan = 1
-daftar_pesan = ["Budi: Halo semua! Selamat datang di JawaCord."]
+pengguna_aktif = "Budi"
+pesan_terakhir = "Halo semua! Selamat datang di #umum."
+total_pesan = 3
 
-def kirim():
-    teks = get_input("input_pesan")
-    user = get_input("input_user")
-    if user != "":
-        pengirim_aktif = user
+ruang_obrolan = {
+    "#umum": [
+        "<strong>Budi <span style='color:#66c0f4;'>[Admin]</span>:</strong> Halo semua! Selamat datang di #umum.",
+        "<strong>Sari <span style='color:#4ec9b0;'>[Mod]</span>:</strong> Jangan lupa baca aturan server ya."
+    ],
+    "#belajar": [
+        "<strong>Raka <span style='color:#c586c0;'>[Dev]</span>:</strong> Pakai tag &lt;kotak&gt;, &lt;tombol&gt;, &lt;masukan&gt; di .jw!"
+    ],
+    "#proyek": [
+        "<strong>Dina <span style='color:#f59e0b;'>[UI]</span>:</strong> Chat terpisah per channel + teks ala Steam aktif!"
+    ]
+}
+
+def isi_channel():
+    daftar = ruang_obrolan.get(channel_aktif, [])
+    if len(daftar) == 0:
+        return "<span style='color:#8f98a0;'>Belum ada pesan di channel ini.</span>"
+    return "<br>".join(daftar)
+
+def kirim_pesan():
+    global channel_aktif, pengguna_aktif, pesan_terakhir, total_pesan
+    teks = ambil_nilai("masukan_pesan")
+    nama = ambil_nilai("masukan_nama")
+    if nama != "":
+        pengguna_aktif = nama
     if teks != "":
-        pesan_terakhir = teks
+        if channel_aktif not in ruang_obrolan:
+            ruang_obrolan[channel_aktif] = []
+        baris = "<strong>" + pengguna_aktif + ":</strong> " + teks
+        ruang_obrolan[channel_aktif].append(baris)
+        pesan_terakhir = pengguna_aktif + ": " + teks
         total_pesan += 1
-        daftar_pesan.append(pengirim_aktif + ": " + pesan_terakhir)
-        set_input("input_pesan", "")
-        print("Pesan baru dari", pengirim_aktif, "->", pesan_terakhir)
-    render()
+        isi_nilai("masukan_pesan", "")
+        cetak("[" + channel_aktif + "]", pengguna_aktif, "->", teks)
+    tampilkan()
 
-def pilih_channel(nama_ch):
-    channel_aktif = nama_ch
-    print("Pindah ke channel:", channel_aktif)
-    render()
+def ganti_channel(ch_baru):
+    global channel_aktif, pesan_terakhir
+    channel_aktif = ch_baru
+    daftar = ruang_obrolan.get(channel_aktif, [])
+    if len(daftar) > 0:
+        pesan_terakhir = daftar[-1]
+    else:
+        pesan_terakhir = "Belum ada pesan di " + channel_aktif
+    cetak("Pindah ke channel:", channel_aktif)
+    tampilkan()
 
-print(app_title, "siap dijalankan!")
+def bersihkan_channel():
+    global pesan_terakhir
+    ruang_obrolan[channel_aktif] = []
+    pesan_terakhir = "Chat di " + channel_aktif + " dikosongkan."
+    cetak("Chat channel", channel_aktif, "dihapus.")
+    tampilkan()
 
-# --- HTML KETIPLEK: Tampilan ---
-<style>
-  .jc-wrap {
+cetak(nama_app, "aktif di", channel_aktif)
+
+<gaya>
+  .steam-text {
+    background: linear-gradient(90deg, #1b2838 0%, #66c0f4 48%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    display: inline-block;
+  }
+  .jc-app {
     display: flex;
     gap: 14px;
-    background: #1e1f22;
-    color: #f2f3f5;
+    background: linear-gradient(135deg, #171a21 0%, #1b2838 55%, #12161f 100%);
+    color: #c7d5e0;
     padding: 16px;
+    border-radius: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 410px;
+    border: 1px solid rgba(102, 192, 244, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .jc-left {
+    width: 200px;
+    background: linear-gradient(180deg, #1b2838 0%, #141b24 100%);
     border-radius: 12px;
-    font-family: Arial, sans-serif;
-    min-height: 360px;
-  }
-  .jc-sidebar {
-    width: 180px;
-    background: #2b2d31;
-    border-radius: 10px;
     padding: 12px;
-  }
-  .jc-main {
-    flex: 1;
-    background: #313338;
-    border-radius: 10px;
-    padding: 14px;
+    border: 1px solid rgba(102, 192, 244, 0.22);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+  }
+  .jc-brand-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #1a9fff, #66c0f4);
+    color: #0e141b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
   }
   .jc-ch-btn {
     display: block;
     width: 100%;
     text-align: left;
-    background: transparent;
-    color: #dbdee1;
-    border: none;
-    padding: 7px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-bottom: 4px;
-    font-size: 13px;
-  }
-  .jc-ch-btn:hover { background: #3f4147; color: #fff; }
-  .jc-msg-box {
-    background: #2b2d31;
+    background: rgba(102, 192, 244, 0.08);
+    color: #c7d5e0;
+    border: 1px solid rgba(102, 192, 244, 0.18);
+    padding: 8px 10px;
     border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    font-size: 13.5px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
   }
-  .jc-form { display: flex; gap: 8px; }
+  .jc-ch-btn:hover {
+    background: linear-gradient(90deg, rgba(26, 159, 255, 0.38), rgba(102, 192, 244, 0.25));
+    border-color: #66c0f4;
+    color: #ffffff;
+  }
+  .jc-right {
+    flex: 1;
+    background: rgba(27, 40, 56, 0.72);
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid rgba(102, 192, 244, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .jc-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(102, 192, 244, 0.2);
+  }
+  .jc-pill {
+    background: rgba(102, 192, 244, 0.16);
+    color: #66c0f4;
+    border: 1px solid rgba(102, 192, 244, 0.45);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .jc-feed {
+    background: rgba(14, 20, 27, 0.78);
+    border: 1px solid rgba(102, 192, 244, 0.22);
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 155px;
+    max-height: 220px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #e5eef5;
+  }
+  .jc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .jc-tag-cyan {
+    background: rgba(102, 192, 244, 0.15);
+    color: #66c0f4;
+    border: 1px solid rgba(102, 192, 244, 0.38);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .jc-tag-amber {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .jc-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .jc-input {
     flex: 1;
+    min-width: 140px;
     padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid #4a4d55;
-    background: #383a40;
-    color: #fff;
+    border: 1px solid #66c0f4;
+    background: #0e141b;
+    color: #ffffff;
     font-size: 13px;
+    outline: none;
   }
-  .jc-send {
+  .jc-btn-send {
     padding: 9px 16px;
     border-radius: 8px;
     border: none;
-    background: #5865f2;
-    color: #fff;
+    background: linear-gradient(90deg, #1a9fff, #66c0f4);
+    color: #0e141b;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .jc-btn-clear {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
     font-weight: 700;
     cursor: pointer;
   }
-  .jc-send:hover { background: #4752c4; }
-</style>
+</gaya>
 
-<div class="jc-wrap">
-  <div class="jc-sidebar">
-    <h3 style="margin:0 0 8px 0;font-size:15px;">{app_title}</h3>
-    <p style="margin:0 0 10px 0;font-size:12px;color:#949ba4;">Total Pesan: {total_pesan}</p>
-    <button class="jc-ch-btn" onclick="pilih_channel('#umum')"># umum</button>
-    <button class="jc-ch-btn" onclick="pilih_channel('#belajar')"># belajar</button>
-    <button class="jc-ch-btn" onclick="pilih_channel('#proyek')"># proyek</button>
-  </div>
+<kotak kelas="jc-app">
+  <kotak kelas="jc-left">
+    <kotak>
+      <span kelas="jc-brand-badge">TAG JAWA v4.1</span>
+      <judul kelas="steam-text" style="margin:4px 0;font-size:17px;">{nama_app}</judul>
+      <teks style="margin:0 0 12px 0;font-size:12px;color:#8f98a0;">Pilih channel terpisah:</teks>
+      <tombol kelas="jc-ch-btn" aksi="ganti_channel('#umum')"># umum</tombol>
+      <tombol kelas="jc-ch-btn" aksi="ganti_channel('#belajar')"># belajar</tombol>
+      <tombol kelas="jc-ch-btn" aksi="ganti_channel('#proyek')"># proyek</tombol>
+    </kotak>
+    <teks style="font-size:12px;color:#c7d5e0;padding-top:8px;border-top:1px solid rgba(102,192,244,0.2);margin:0;">
+      User: <span kelas="steam-text">{pengguna_aktif}</span>
+    </teks>
+  </kotak>
 
-  <div class="jc-main">
-    <div>
-      <h2 style="margin:0 0 10px 0;font-size:17px;">Channel {channel_aktif}</h2>
-      <div class="jc-msg-box">
-        <strong>Pesan Terakhir:</strong> {pesan_terakhir}
-      </div>
-      <div class="jc-msg-box">
-        <strong>Riwayat:</strong>
-        <p style="margin:6px 0 0 0;font-size:12.5px;color:#dbdee1;">{daftar_pesan}</p>
-      </div>
-    </div>
+  <kotak kelas="jc-right">
+    <kotak>
+      <kotak kelas="jc-top-bar">
+        <judul kelas="steam-text" style="margin:0;font-size:19px;">{channel_aktif}</judul>
+        <span kelas="jc-pill">Total Pesan: {total_pesan}</span>
+      </kotak>
 
-    <div class="jc-form">
-      <input id="input_user" class="jc-input" style="max-width:130px;" placeholder="Nama..." value="{pengirim_aktif}" />
-      <input id="input_pesan" class="jc-input" placeholder="Ketik pesan di {channel_aktif}..." />
-      <button class="jc-send" onclick="kirim()">Kirim</button>
-    </div>
-  </div>
-</div>`;
+      <pesan kelas="jc-feed" style="display:block;margin-top:10px;">
+        {isi_channel()}
+      </pesan>
+
+      <kotak kelas="jc-meta" style="margin-top:8px;">
+        <span kelas="jc-tag-cyan">Aktif: {channel_aktif}</span>
+        <span kelas="jc-tag-amber">Terakhir: {pesan_terakhir}</span>
+      </kotak>
+    </kotak>
+
+    <kotak kelas="jc-form">
+      <masukan id="masukan_nama" kelas="jc-input" style="max-width:130px;" tempat="Nama..." nilai="{pengguna_aktif}" />
+      <masukan id="masukan_pesan" kelas="jc-input" tempat="Kirim pesan khusus ke {channel_aktif}..." />
+      <tombol kelas="jc-btn-send" aksi="kirim_pesan()">Kirim</tombol>
+      <tombol kelas="jc-btn-clear" aksi="bersihkan_channel()">Hapus</tombol>
+    </kotak>
+  </kotak>
+</kotak>`;
 
     const $id = (id) => document.getElementById(id);
     const appShell = document.querySelector('.app-shell');
@@ -662,8 +902,8 @@ print(app_title, "siap dijalankan!")
           return `<span class="tok-tag">${escapeHtml(line)}</span>`;
         }
         return escapeHtml(line)
-          .replace(/\b(def|if|elif|else|for|in|while|return|True|False|None|and|or|not|range)\b/g, '<span class="tok-pykw">$1</span>')
-          .replace(/\b(print|len|str|int|float|get_input|set_input|render)\b/g, '<span class="tok-pyfn">$1</span>')
+          .replace(/\b(def|if|elif|else|for|in|while|return|global|True|False|None|Benar|Salah|Kosong|and|or|not|range)\b/g, '<span class="tok-pykw">$1</span>')
+          .replace(/\b(print|cetak|len|panjang|str|teks|int|angka|float|desimal|get_input|ambil_nilai|set_input|isi_nilai|render|tampilkan)\b/g, '<span class="tok-pyfn">$1</span>')
           .replace(/(&quot;[^&]*&quot;|&#39;[^&]*&#39;)/g, '<span class="tok-str">$1</span>')
           .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
       }).join('\n');
@@ -717,16 +957,6 @@ print(app_title, "siap dijalankan!")
     const VIDEO_EXT = /\.(mp4|webm|ogv)$/i;
     const isText = (n) => TEXT_EXT.test(n);
     const isMedia = (n) => MEDIA_EXT.test(n);
-    const dirOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
-    function normPath(p) {
-      const out = [];
-      p.replace(/\\/g, '/').split('/').forEach((s) => {
-        if (!s || s === '.') return;
-        if (s === '..') out.pop();
-        else out.push(s);
-      });
-      return out.join('/');
-    }
 
     function sortChildren(node) {
       node.children.sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : (a.kind === 'dir' ? -1 : 1)));
@@ -911,7 +1141,7 @@ print(app_title, "siap dijalankan!")
       updateCursorStatus();
     }
 
-    function newUntitled(name = 'app.jw', text = '# kode baru\n') {
+    function newUntitled(name = 'app.jw', text = '# kode bahasa jawa v4\n') {
       const node = { name, kind: 'file', path: name, untitled: true, text };
       state.tabs.push(node);
       return openNode(node);
@@ -1052,15 +1282,38 @@ print(app_title, "siap dijalankan!")
       }
     }
 
+    function normalizeJawaTagsToHtml(template) {
+      return template
+        .replace(/<(\/?)gaya(\b[^>]*)>/gi, '<$1style$2>')
+        .replace(/<(\/?)kotak(\b[^>]*)>/gi, '<$1div$2>')
+        .replace(/<(\/?)judul(\b[^>]*)>/gi, '<$1h2$2>')
+        .replace(/<(\/?)teks(\b[^>]*)>/gi, '<$1p$2>')
+        .replace(/<(\/?)pesan(\b[^>]*)>/gi, '<$1div$2>')
+        .replace(/<(\/?)daftar(\b[^>]*)>/gi, '<$1ul$2>')
+        .replace(/<(\/?)item(\b[^>]*)>/gi, '<$1li$2>')
+        .replace(/<(\/?)baris(\b[^>]*)>/gi, '<$1tr$2>')
+        .replace(/<(\/?)kolom(\b[^>]*)>/gi, '<$1td$2>')
+        .replace(/<(\/?)ikon(\b[^>]*)>/gi, '<$1span$2>')
+        .replace(/<(\/?)label(\b[^>]*)>/gi, '<$1span$2>')
+        .replace(/<(\/?)tombol(\b[^>]*)>/gi, '<$1button$2>')
+        .replace(/<masukan(\b[^>]*)>/gi, '<input$1>')
+        .replace(/\bkelas=/gi, 'class=')
+        .replace(/\baksi=/gi, 'onclick=')
+        .replace(/\btempat=/gi, 'placeholder=')
+        .replace(/\bnilai=/gi, 'value=');
+    }
+
     function splitPyAndHtml(source) {
       const lines = source.split('\n');
       const pyLines = [];
       const htmlLines = [];
+      let inHtml = false;
       for (const line of lines) {
         const trimmed = line.trim();
-        if (trimmed.startsWith('<')) {
-          htmlLines.push(line);
-        } else if (htmlLines.length > 0 && !trimmed.startsWith('#')) {
+        if (!inHtml && /^<(style|gaya|div|kotak|pesan|section|main|header|footer|h[1-6]|judul|p|teks|button|tombol|input|masukan|form|table|baris|kolom|ul|daftar|ol|li|item)\b/i.test(trimmed)) {
+          inHtml = true;
+        }
+        if (inHtml) {
           htmlLines.push(line);
         } else {
           pyLines.push(line);
@@ -1068,7 +1321,7 @@ print(app_title, "siap dijalankan!")
       }
       return {
         pyCode: pyLines.join('\n'),
-        htmlTemplate: htmlLines.join('\n').trim()
+        htmlTemplate: normalizeJawaTagsToHtml(htmlLines.join('\n').trim())
       };
     }
 
@@ -1080,17 +1333,22 @@ print(app_title, "siap dijalankan!")
 
       const exprToJs = (expr) => {
         let s = expr.trim();
-        s = s.replace(/\bTrue\b/g, 'true')
-             .replace(/\bFalse\b/g, 'false')
-             .replace(/\bNone\b/g, 'null')
+        const ternMatch = s.match(/^(.+?)\s+if\s+(.+?)\s+else\s+(.+)$/);
+        if (ternMatch) {
+          s = `(${exprToJs(ternMatch[2])} ? (${exprToJs(ternMatch[1])}) : (${exprToJs(ternMatch[3])}))`;
+        }
+        s = s.replace(/\b(True|Benar)\b/g, 'true')
+             .replace(/\b(False|Salah)\b/g, 'false')
+             .replace(/\b(None|Kosong)\b/g, 'null')
              .replace(/\band\b/g, '&&')
              .replace(/\bor\b/g, '||')
              .replace(/\bnot\b/g, '!')
-             .replace(/\blen\(([^)]+)\)/g, '($1).length')
-             .replace(/\bstr\(([^)]+)\)/g, 'String($1)')
-             .replace(/\bint\(([^)]+)\)/g, 'parseInt($1, 10)')
-             .replace(/\bfloat\(([^)]+)\)/g, 'parseFloat($1)')
-             .replace(/\.append\(/g, '.push(');
+             .replace(/\b(len|panjang)\(([^)]+)\)/g, '($2).length')
+             .replace(/\b(str|teks)\(([^)]+)\)/g, 'String($2)')
+             .replace(/\b(int|angka)\(([^)]+)\)/g, 'parseInt($2, 10)')
+             .replace(/\b(float|desimal)\(([^)]+)\)/g, 'parseFloat($2)')
+             .replace(/\.append\(/g, '.push(')
+             .replace(/([A-Za-z0-9_\)\]]+)\[-(\d+)\]/g, '$1[$1.length - $2]');
         return s;
       };
 
@@ -1098,6 +1356,7 @@ print(app_title, "siap dijalankan!")
         const line = rawLines[i];
         const trimmed = line.trim();
         if (!trimmed || trimmed.startsWith('#')) continue;
+        if (/^global\s+[A-Za-z0-9_,\s]+$/.test(trimmed)) continue;
 
         const indent = line.match(/^\s*/)[0].length;
         while (indentStack.length > 1 && indent < indentStack[indentStack.length - 1]) {
@@ -1163,8 +1422,8 @@ print(app_title, "siap dijalankan!")
           continue;
         }
 
-        if (/^print\((.*)\)$/.test(trimmed)) {
-          const pm = trimmed.match(/^print\((.*)\)$/);
+        if (/^(print|cetak)\((.*)\)$/.test(trimmed)) {
+          const pm = trimmed.match(/^(?:print|cetak)\((.*)\)$/);
           out.push(`print(${exprToJs(pm[1])});`);
           continue;
         }
@@ -1204,16 +1463,16 @@ print(app_title, "siap dijalankan!")
 
     function renderHtmlTemplate() {
       if (!currentHtmlTemplate) return;
-      let html = currentHtmlTemplate.replace(/\{([A-Za-z0-9_]+)\}/g, (_, key) => {
+      let html = currentHtmlTemplate.replace(/\{([A-Za-z0-9_]+(?:\(\))?)\}/g, (_, expr) => {
         if (currentScopeFn) {
           try {
-            const val = currentScopeFn(key);
+            const val = currentScopeFn('__EXEC__', expr);
             if (val !== undefined && val !== null) {
               return Array.isArray(val) ? val.join(' • ') : String(val);
             }
           } catch {}
         }
-        return `{${key}}`;
+        return `{${expr}}`;
       });
 
       const preservedInputs = {};
@@ -1255,15 +1514,29 @@ print(app_title, "siap dijalankan!")
 
       const helperCode = `
         const print = (...args) => logMsg(args.join(' '), 'print');
+        const cetak = (...args) => logMsg(args.join(' '), 'print');
         const get_input = (id) => {
           const el = previewBody.querySelector('#' + id);
           return el ? el.value : '';
         };
+        const ambil_nilai = (id) => get_input(id);
         const set_input = (id, val) => {
           const el = previewBody.querySelector('#' + id);
           if (el) el.value = String(val);
         };
+        const isi_nilai = (id, val) => set_input(id, val);
         const render = () => renderHtmlTemplate();
+        const tampilkan = () => renderHtmlTemplate();
+        Object.defineProperty(Object.prototype, 'get', {
+          value: function(k, d) {
+            return Object.prototype.hasOwnProperty.call(this, k) ? this[k] : d;
+          },
+          enumerable: false,
+          configurable: true
+        });
+        Array.prototype.at = Array.prototype.at || function(idx) {
+          return idx < 0 ? this[this.length + idx] : this[idx];
+        };
       `;
 
       const runnerFactory = new Function(
@@ -1288,9 +1561,9 @@ print(app_title, "siap dijalankan!")
         currentScopeFn = runnerFactory(logMsg, previewBody, renderHtmlTemplate);
         if (currentHtmlTemplate) {
           renderHtmlTemplate();
-          routeBadge.textContent = 'UI: HTML Aktif';
+          routeBadge.textContent = 'UI: .jw Aktif';
         } else {
-          previewBody.innerHTML = '<div class="preview-empty">Tidak ada tag HTML di file ini. Output muncul di Console.</div>';
+          previewBody.innerHTML = '<div class="preview-empty">Tidak ada elemen UI di file ini. Output muncul di Console.</div>';
           routeBadge.textContent = 'Console Only';
         }
         statusLeft.textContent = 'Ready • Berhasil dijalankan';
