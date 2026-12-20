@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JAWA STUDIO .jw — Web IDE & Playground Bahasa Jawa</title>
+  <title>JAWA STUDIO v2.0 — HTML (FRONTEND) + Python (BACKEND) (= Only)</title>
   <style>
     :root {
       --bg-app: #1e1e1e;
@@ -17,6 +17,8 @@
       --accent-hover: #1177bb;
       --run-bg: #16825d;
       --run-hover: #1ea677;
+      --test-bg: #2563eb;
+      --test-hover: #1d4ed8;
       --err: #f48771;
       --ok: #89d185;
       --warn: #cca700;
@@ -45,7 +47,6 @@
       width: 100vw;
     }
 
-    /* TOPBAR */
     .topbar {
       display: flex;
       align-items: center;
@@ -73,7 +74,7 @@
     .brand .ext {
       font-family: var(--font-mono);
       font-size: 12px;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 5px;
       background: #0e639c33;
       border: 1px solid #3794ff66;
@@ -99,13 +100,8 @@
       outline: none;
     }
 
-    .filename-input:focus {
-      border-color: var(--info);
-    }
-
-    .filename-input[readonly] {
-      opacity: 0.6;
-    }
+    .filename-input:focus { border-color: var(--info); }
+    .filename-input[readonly] { opacity: 0.6; }
 
     .btn {
       display: inline-flex;
@@ -126,26 +122,21 @@
     .btn:hover { background: #3e3e44; }
     .btn:active { transform: scale(0.97); }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: #1f7fc4;
-    }
+    .btn-primary { background: var(--accent); border-color: #1f7fc4; }
     .btn-primary:hover { background: var(--accent-hover); }
 
-    .btn-run {
-      background: var(--run-bg);
-      border-color: #21a678;
-      color: #fff;
-    }
+    .btn-run { background: var(--run-bg); border-color: #21a678; color: #fff; }
     .btn-run:hover { background: var(--run-hover); }
+
+    .btn-test { background: var(--test-bg); border-color: #3b82f6; color: #fff; }
+    .btn-test:hover { background: var(--test-hover); }
 
     .btn-explorer { display: none; }
 
-    /* MAIN SPLIT WORKSPACE (Explorer | Editor | Preview+Console) */
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 230px 1.05fr 0.95fr;
+      grid-template-columns: 225px 1.05fr 0.95fr;
       min-height: 0;
       overflow: hidden;
     }
@@ -184,17 +175,14 @@
       border: 1px solid #3e3e42;
       padding: 2px 7px;
       border-radius: 4px;
-      max-width: 200px;
+      max-width: 210px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* EXPLORER (seperti VS Code) */
     .explorer { background: #252526; }
-
     .ex-actions { display: flex; gap: 4px; }
-
     .ex-btn {
       background: #333337;
       border: 1px solid #4c4c52;
@@ -205,7 +193,6 @@
       cursor: pointer;
     }
     .ex-btn:hover { background: #3e3e44; }
-
     .ex-root {
       padding: 6px 12px;
       font-size: 12px;
@@ -217,33 +204,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .ex-tree {
-      flex: 1;
-      overflow: auto;
-      padding: 4px 0;
-      font-size: 13px;
-    }
-
-    .ex-row {
-      padding: 3px 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      color: #cfd3da;
-      user-select: none;
-    }
+    .ex-tree { flex: 1; overflow: auto; padding: 4px 0; font-size: 13px; }
+    .ex-row { padding: 3px 8px; cursor: pointer; white-space: nowrap; color: #cfd3da; user-select: none; }
     .ex-row:hover { background: #2a2d2e; }
     .ex-row.sel { background: #094771; color: #fff; }
     .ex-row.dirsel { background: #2a3b4d; }
+    .ex-empty { padding: 14px; color: #9da0a6; font-size: 12.5px; line-height: 1.5; }
 
-    .ex-empty {
-      padding: 14px;
-      color: #9da0a6;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    /* TAB FILE */
     .tabs {
       display: flex;
       overflow-x: auto;
@@ -251,7 +218,6 @@
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
-
     .tab {
       padding: 6px 12px;
       font-size: 12px;
@@ -265,7 +231,6 @@
     .tab .x { margin-left: 8px; opacity: 0.6; }
     .tab .x:hover { opacity: 1; color: #f48771; }
 
-    /* EDITOR WITH LIVE SYNTAX HIGHLIGHTING */
     .editor-wrap {
       position: relative;
       flex: 1;
@@ -274,7 +239,6 @@
       background: var(--bg-app);
       overflow: hidden;
     }
-
     .line-numbers {
       width: 48px;
       padding: 14px 8px 14px 4px;
@@ -289,17 +253,8 @@
       overflow: hidden;
       white-space: pre;
     }
-
-    .code-area-container {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .code-highlight,
-    .code-input {
+    .code-area-container { position: relative; flex: 1; min-width: 0; height: 100%; overflow: hidden; }
+    .code-highlight, .code-input {
       margin: 0;
       padding: 14px 16px;
       font-family: var(--font-mono);
@@ -316,180 +271,48 @@
       border: none;
       outline: none;
     }
+    .code-highlight { pointer-events: none; color: #d4d4d4; background: var(--bg-app); z-index: 1; }
+    .code-input { color: transparent; background: transparent; caret-color: #ffffff; resize: none; z-index: 2; }
 
-    .code-highlight {
-      pointer-events: none;
-      color: #d4d4d4;
-      background: var(--bg-app);
-      z-index: 1;
-    }
-
-    .code-input {
-      color: transparent;
-      background: transparent;
-      caret-color: #ffffff;
-      resize: none;
-      z-index: 2;
-    }
-
-    /* Syntax highlight colors (VS Code Dark+ inspired) */
     .tok-comment { color: #6a9955; font-style: italic; }
     .tok-ctrl { color: #c586c0; font-weight: 600; }
-    .tok-core { color: #dcdcaa; }
-    .tok-view { color: #4ec9b0; }
-    .tok-backend { color: #569cd6; }
+    .tok-py { color: #dcdcaa; }
+    .tok-html { color: #4ec9b0; }
     .tok-op { color: #f48771; font-weight: 700; }
     .tok-num { color: #b5cea8; }
     .tok-route { color: #ce9178; }
 
-    /* RIGHT SPLIT */
-    .right-split {
-      display: grid;
-      grid-template-rows: 1.15fr 0.85fr;
-      min-height: 0;
-      min-width: 0;
-      overflow: hidden;
-    }
+    .right-split { display: grid; grid-template-rows: 1.15fr 0.85fr; min-height: 0; min-width: 0; overflow: hidden; }
+    .app-shell.preview-fullscreen .workspace { display: block; }
+    .app-shell.preview-fullscreen .workspace > .panel { display: none; }
+    .app-shell.preview-fullscreen .right-split { display: grid; grid-template-rows: 1fr 160px; height: 100%; }
+    .app-shell.preview-fullscreen .preview-pane { border-bottom: 1px solid var(--border); }
 
-    /* MODE FULLSCREEN PREVIEW SAAT PLAY */
-    .app-shell.preview-fullscreen .workspace {
-      display: block;
-    }
-    .app-shell.preview-fullscreen .workspace > .panel {
-      display: none;
-    }
-    .app-shell.preview-fullscreen .right-split {
-      display: grid;
-      grid-template-rows: 1fr 160px;
-      height: 100%;
-    }
-    .app-shell.preview-fullscreen .preview-pane {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .preview-pane {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      border-bottom: 1px solid var(--border);
-      background: #ffffff;
-    }
-
-    .preview-body {
-      flex: 1;
-      overflow: auto;
-      padding: 20px;
-      background: #ffffff;
-      color: #1f2937;
-      font-family: var(--font-sans);
-    }
-
-    .preview-empty {
-      color: #6b7280;
-      font-size: 14px;
-      border: 1.5px dashed #d1d5db;
-      border-radius: 10px;
-      padding: 24px;
-      text-align: center;
-      margin-top: 10px;
-    }
-
+    .preview-pane { display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid var(--border); background: #ffffff; }
+    .preview-body { flex: 1; overflow: auto; padding: 20px; background: #ffffff; color: #1f2937; font-family: var(--font-sans); }
+    .preview-empty { color: #6b7280; font-size: 14px; border: 1.5px dashed #d1d5db; border-radius: 10px; padding: 24px; text-align: center; margin-top: 10px; }
     .preview-body h1 { font-size: 26px; margin: 0 0 10px; color: #111827; }
     .preview-body h2 { font-size: 20px; margin: 0 0 8px; color: #1f2937; }
     .preview-body p { margin: 0 0 10px; line-height: 1.55; }
     .preview-body hr { border: none; border-top: 1px solid #d1d5db; margin: 14px 0; }
 
-    .jw-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 460px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
-      margin: 10px 0;
-    }
-
-    .jw-input, .jw-select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 14px;
-      color: #111827;
-      background: #fff;
-    }
-
-    .jw-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 16px;
-      border: none;
-      border-radius: 7px;
-      background: #0e639c;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .jw-form { display: flex; flex-direction: column; gap: 10px; max-width: 460px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin: 10px 0; }
+    .jw-input, .jw-select { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; color: #111827; background: #fff; }
+    .jw-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border: none; border-radius: 7px; background: #0e639c; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
     .jw-btn:hover { background: #1177bb; }
+    .jw-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin: 8px 0; background: #f9fafb; }
+    .jw-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin: 8px 0; }
+    .jw-col { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 
-    .jw-box {
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 12px;
-      margin: 8px 0;
-      background: #f9fafb;
-    }
-
-    .jw-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin: 8px 0;
-    }
-
-    .jw-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    /* CONSOLE / TERMINAL */
-    .console-pane {
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      background: #141414;
-    }
-
-    .console-body {
-      flex: 1;
-      overflow: auto;
-      padding: 10px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.55;
-      background: #141414;
-    }
-
-    .log-line {
-      padding: 2px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .console-pane { display: flex; flex-direction: column; min-height: 0; background: #141414; }
+    .console-body { flex: 1; overflow: auto; padding: 10px 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; background: #141414; }
+    .log-line { padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.03); white-space: pre-wrap; word-break: break-word; }
     .log-print { color: #e5e7eb; }
     .log-server { color: #4fc1ff; }
     .log-success { color: var(--ok); }
     .log-warn { color: var(--warn); }
     .log-error { color: var(--err); font-weight: 600; }
 
-    /* MOTION GRAPHIC PERINGATAN KODE SALAH */
     @keyframes errShakeSlide {
       0% { opacity: 0; transform: translateY(-14px) scale(0.97); }
       18% { opacity: 1; transform: translateY(0) translateX(-7px) scale(1); }
@@ -499,210 +322,54 @@
       82% { transform: translateX(-2px); }
       100% { opacity: 1; transform: translateY(0) translateX(0) scale(1); }
     }
-
     @keyframes errPulseGlow {
       0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 135, 113, 0.45); }
       50% { box-shadow: 0 14px 38px rgba(127, 29, 29, 0.45), 0 0 18px rgba(244, 135, 113, 0.35); }
     }
-
     .error-alert-banner {
-      position: fixed;
-      top: 64px;
-      right: 18px;
-      width: min(440px, calc(100vw - 36px));
-      background: linear-gradient(135deg, #2a1719 0%, #1d1416 100%);
-      border: 1px solid #f48771;
-      border-radius: 10px;
-      padding: 13px 15px;
-      color: #ffd6ce;
-      z-index: 90;
-      display: none;
+      position: fixed; top: 64px; right: 18px; width: min(440px, calc(100vw - 36px));
+      background: linear-gradient(135deg, #2a1719 0%, #1d1416 100%); border: 1px solid #f48771;
+      border-radius: 10px; padding: 13px 15px; color: #ffd6ce; z-index: 90; display: none;
       animation: errShakeSlide 0.52s cubic-bezier(0.22, 1, 0.36, 1), errPulseGlow 2.2s ease-in-out infinite;
     }
+    .error-alert-banner.show { display: block; }
+    .error-alert-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 13px; color: #ff9e8a; margin-bottom: 6px; }
+    .error-alert-list { margin: 0; padding-left: 18px; font-family: var(--font-mono); font-size: 11.8px; line-height: 1.5; max-height: 170px; overflow-y: auto; color: #ffe4de; }
+    .error-alert-close { background: rgba(244, 135, 113, 0.16); border: 1px solid rgba(244, 135, 113, 0.45); color: #ffd6ce; border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
-    .error-alert-banner.show {
-      display: block;
-    }
+    .statusbar { height: 24px; background: #007acc; color: #fff; font-size: 11.5px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
 
-    .error-alert-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      color: #ff9e8a;
-      margin-bottom: 6px;
-    }
-
-    .error-alert-list {
-      margin: 0;
-      padding-left: 18px;
-      font-family: var(--font-mono);
-      font-size: 11.8px;
-      line-height: 1.5;
-      max-height: 170px;
-      overflow-y: auto;
-      color: #ffe4de;
-    }
-
-    .error-alert-close {
-      background: rgba(244, 135, 113, 0.16);
-      border: 1px solid rgba(244, 135, 113, 0.45);
-      color: #ffd6ce;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* STATUS BAR */
-    .statusbar {
-      height: 24px;
-      background: #007acc;
-      color: #fff;
-      font-size: 11.5px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-
-    /* MODAL KAMUS SINTAKS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 860px;
-      max-height: 86vh;
-      background: #252526;
-      border: 1px solid #454545;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: #2d2d30;
-      border-bottom: 1px solid #3e3e42;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #d4d4d4;
-    }
-
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .dict-card {
-      background: #1e1e1e;
-      border: 1px solid #3e3e42;
-      border-radius: 8px;
-      padding: 12px;
-    }
-
-    .dict-card h4 {
-      margin: 0 0 8px;
-      font-size: 13px;
-      color: #4ec9b0;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .dict-card ul {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 12.5px;
-    }
-
+    .modal-card { width: 100%; max-width: 860px; max-height: 86vh; background: #252526; border: 1px solid #454545; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #2d2d30; border-bottom: 1px solid #3e3e42; font-weight: 700; color: #fff; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 13.5px; line-height: 1.55; color: #d4d4d4; }
+    .dict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .dict-card { background: #1e1e1e; border: 1px solid #3e3e42; border-radius: 8px; padding: 12px; }
+    .dict-card h4 { margin: 0 0 8px; font-size: 13px; color: #4ec9b0; text-transform: uppercase; letter-spacing: 0.5px; }
+    .dict-card ul { margin: 0; padding-left: 16px; font-size: 12.5px; }
     .dict-card li { margin-bottom: 4px; }
-    .dict-card code {
-      font-family: var(--font-mono);
-      background: #2d2d30;
-      color: #dcdcaa;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 12px;
-    }
-
-    .rule-box {
-      background: #2d2020;
-      border: 1px solid #6b3333;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      color: #f8c4ba;
-    }
+    .dict-card code { font-family: var(--font-mono); background: #2d2d30; color: #dcdcaa; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .rule-box { background: #1e293b; border: 1px solid #3b82f6; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.5px; color: #dbeafe; }
 
     @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 48vh 52vh;
-      }
-      .panel {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 48vh 52vh; }
+      .panel { border-right: none; border-bottom: 1px solid var(--border); }
       .btn-explorer { display: inline-flex; }
-      .explorer {
-        position: fixed;
-        left: 0;
-        top: 52px;
-        bottom: 24px;
-        width: min(82vw, 300px);
-        z-index: 60;
-        display: none;
-        border-right: 1px solid var(--border);
-        box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5);
-      }
+      .explorer { position: fixed; left: 0; top: 52px; bottom: 24px; width: min(82vw, 300px); z-index: 60; display: none; border-right: 1px solid var(--border); box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5); }
       .explorer.open { display: flex; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOPBAR -->
     <header class="topbar">
       <div class="brand">
-        <!-- Logo SVG Keris Nusantara -->
         <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Keris Nusantara">
           <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b1f27" stroke="#c9a227" stroke-width="2" />
-          <!-- Bilah Keris Berkelok (Luk) Biru-Perak dengan Garis Emas -->
           <path d="M35 8 L39 16 C34 20, 41 24, 34 29 C28 33, 36 37, 29 42 L26 44 L23 41 C28 36, 22 32, 28 27 C34 23, 28 19, 32 14 Z" fill="url(#bladeGrad)" stroke="#e6c453" stroke-width="1.3" stroke-linejoin="round" />
-          <!-- Pamor / Garis Tengah Emas -->
           <path d="M34 11 C31 18, 36 22, 31 28 C27 33, 32 36, 27 42" stroke="#f2d675" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
-          <!-- Ganja (Penampang Cokelat-Emas) -->
           <path d="M16 42 L39 39 L40 43 L18 47 Z" fill="url(#ganjaGrad)" stroke="#f0cf65" stroke-width="1.1" stroke-linejoin="round" />
-          <!-- Hulu / Pegangan Keris Cokelat-Emas -->
           <path d="M24 45 L30 44 L26 56 C23 57, 19 55, 19 52 L22 46 Z" fill="#6b3e1b" stroke="#e6c453" stroke-width="1.2" stroke-linejoin="round" />
           <defs>
             <linearGradient id="bladeGrad" x1="23" y1="8" x2="40" y2="44" gradientUnits="userSpaceOnUse">
@@ -718,31 +385,30 @@
           </defs>
         </svg>
         <span>JAWA STUDIO</span>
-        <span class="ext">.jw</span>
+        <span class="ext">v2.0 .jw</span>
       </div>
 
       <div class="toolbar-actions">
-        <button class="btn btn-explorer" type="button" id="btn-explorer">📁 Folder</button>
-        <button class="btn" type="button" id="btn-kamus">📖 Kamus Sintaks</button>
+        <button class="btn btn-explorer" type="button" id="btn-explorer">Folder</button>
+        <button class="btn" type="button" id="btn-kamus">Syntax Guide</button>
         <input class="filename-input" type="text" id="filename-input" value="app.jw" title="Nama file .jw" />
         <input type="file" id="file-open-input" accept=".jw,.txt" style="display:none" />
-        <button class="btn" type="button" id="btn-open">📂 Buka .jw</button>
-        <button class="btn btn-primary" type="button" id="btn-save">💾 Simpan .jw</button>
-        <button class="btn btn-run" type="button" id="btn-run">▶ Jalankan</button>
+        <button class="btn" type="button" id="btn-open">Buka .jw</button>
+        <button class="btn btn-primary" type="button" id="btn-save">Simpan .jw</button>
+        <button class="btn btn-test" type="button" id="btn-run-tests">Pengetes</button>
+        <button class="btn btn-run" type="button" id="btn-run">Jalankan</button>
       </div>
     </header>
 
-    <!-- MAIN SPLIT-SCREEN -->
     <main class="workspace">
-      <!-- PANEL EXPLORER (Buka Folder) -->
       <section class="panel explorer" id="explorer">
         <div class="panel-header">
           <span>Explorer</span>
           <span class="ex-actions">
-            <button class="ex-btn" type="button" id="ex-open" title="Buka Folder">📂</button>
-            <button class="ex-btn" type="button" id="ex-newfile" title="File Baru">＋📄</button>
-            <button class="ex-btn" type="button" id="ex-newdir" title="Folder Baru">＋📁</button>
-            <button class="ex-btn" type="button" id="ex-refresh" title="Muat ulang folder">↻</button>
+            <button class="ex-btn" type="button" id="ex-open" title="Buka Folder">Dir</button>
+            <button class="ex-btn" type="button" id="ex-newfile" title="File Baru">+File</button>
+            <button class="ex-btn" type="button" id="ex-newdir" title="Folder Baru">+Dir</button>
+            <button class="ex-btn" type="button" id="ex-refresh" title="Muat ulang folder">Reload</button>
           </span>
         </div>
         <div class="ex-root" id="ex-root" title="Klik untuk memilih folder utama">—</div>
@@ -750,10 +416,9 @@
       </section>
       <input type="file" id="dir-input" webkitdirectory multiple style="display:none" />
 
-      <!-- PANEL TENGAH: EDITOR KODE -->
       <section class="panel">
         <div class="panel-header">
-          <span>Editor Kode Bahasa Jawa</span>
+          <span>Editor (.jw — HTML FRONTEND + Python BACKEND = Only)</span>
           <span class="badge" id="editor-file-badge">app.jw</span>
         </div>
         <div class="tabs" id="tabs"></div>
@@ -773,24 +438,23 @@
         </div>
       </section>
 
-      <!-- PANEL KANAN: PREVIEW + CONSOLE -->
       <section class="right-split">
         <div class="preview-pane">
           <div class="panel-header" style="background:#f3f4f6;color:#374151;border-bottom:1px solid #d1d5db;">
-            <span>Live Preview UI (Zona View)</span>
+            <span>Live Preview UI (HTML FRONTEND Blocks)</span>
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="badge" style="background:#fff;color:#374151;border-color:#d1d5db;" id="route-badge">Route: /</span>
-              <button class="btn" type="button" id="btn-toggle-fullscreen" style="padding:3px 9px;font-size:11px;background:#1e1e1e;color:#fff;border-color:#374151;">⛶ Layar Penuh</button>
+              <button class="btn" type="button" id="btn-toggle-fullscreen" style="padding:3px 9px;font-size:11px;background:#1e1e1e;color:#fff;border-color:#374151;">Layar Penuh</button>
             </div>
           </div>
           <div class="preview-body" id="preview-body">
-            <div class="preview-empty">Klik <strong>▶ Jalankan</strong> untuk merender antarmuka dari kode <code>.jw</code>.</div>
+            <div class="preview-empty">Klik <strong>Jalankan</strong> untuk merender antarmuka dari kode <code>.jw</code>.</div>
           </div>
         </div>
 
         <div class="console-pane">
           <div class="panel-header">
-            <span>Console / Terminal Output</span>
+            <span>Console / Terminal (Python BACKEND) &amp; Pengetes</span>
             <button class="btn" type="button" id="btn-clear-console" style="padding:3px 8px;font-size:11px;">Clear</button>
           </div>
           <div class="console-body" id="console-body"></div>
@@ -799,96 +463,59 @@
     </main>
 
     <footer class="statusbar">
-      <span id="status-left">Siap • Bahasa Jawa (.jw) Interpreter Aktif</span>
+      <span id="status-left">Ready • Jawa Studio v2.0 (HTML FRONTEND + Python BACKEND = Only)</span>
       <span id="status-right">Baris: 1 | Kolom: 1 | Folder: - | Offline localStorage DB</span>
     </footer>
 
-    <!-- BANNER PERINGATAN KODE SALAH DENGAN MOTION GRAPHIC -->
     <div class="error-alert-banner" id="error-alert-banner" role="alert" aria-live="assertive">
       <div class="error-alert-head">
-        <span>⚠ Peringatan Kode .jw Salah!</span>
-        <button class="error-alert-close" type="button" id="btn-close-error-banner">Tutup ✕</button>
+        <span>Syntax Error (.jw)</span>
+        <button class="error-alert-close" type="button" id="btn-close-error-banner">Close</button>
       </div>
       <ul class="error-alert-list" id="error-alert-list"></ul>
     </div>
   </div>
 
-  <!-- MODAL KAMUS SINTAKS -->
   <div class="modal-backdrop" id="kamus-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>📖 Kamus Sintaks Lengkap — Bahasa Jawa (.jw)</span>
-        <button class="btn" type="button" id="btn-close-kamus" style="padding:4px 10px;">Tutup ✕</button>
+        <span>Syntax Guide v2.0 — HTML (FRONTEND) + Python (BACKEND) (= Only)</span>
+        <button class="btn" type="button" id="btn-close-kamus" style="padding:4px 10px;">Close</button>
       </div>
       <div class="modal-body">
         <div class="rule-box">
-          <strong>Aturan Ketat Bahasa Jawa (.jw):</strong><br />
-          1. 100% tanpa tanda petik (<code>"</code> atau <code>'</code>), koma (<code>,</code>), kurung kurawal (<code>{}</code>), dan titik koma (<code>;</code>).<br />
-          2. Semua perintah, variabel, argumen, dan teks dipisahkan murni dengan tanda <code>=</code>.<br />
-          3. Setiap blok atau baris perintah wajib ditutup dengan baris baru berisi <code>end</code>.<br />
-          4. Zona mutlak: sintaks <strong>Backend</strong> dilarang di dalam <code>view</code>, sintaks <strong>View</strong> dilarang di dalam <code>backend</code>.<br />
-          5. Komentar diawali <code>//</code> di awal baris.<br />
-          6. <code>import</code> hanya mencari file di <strong>folder yang sedang dibuka</strong> (klik 📂 di Explorer). File yang tidak ditemukan menghentikan program dengan error.
+          <strong>Simple Syntax Rules:</strong><br />
+          1. Use only <code>=</code> to separate commands and arguments. No quotes (<code>"</code> / <code>'</code>), no commas (<code>,</code>), no braces (<code>{}</code>), no angle brackets (<code>&lt; &gt;</code>), and no semicolons (<code>;</code>).<br />
+          2. Comments start with <code>#</code> (Python style). Every block ends with <code>end</code>.
         </div>
 
         <div class="dict-grid">
           <div class="dict-card">
-            <h4>Blok &amp; Kontrol</h4>
+            <h4>Python BACKEND (Logic &amp; Server)</h4>
             <ul>
-              <li><code>view = nama</code> ... <code>end</code> : Zona UI web.</li>
-              <li><code>backend = port</code> ... <code>end</code> : Zona server &amp; DB.</li>
-              <li><code>if = a = equals = b</code> ... <code>end</code> : Percabangan.</li>
-              <li><code>else_if</code> / <code>else</code> : Cabang alternatif.</li>
-              <li><code>repeat = n</code> / <code>while</code> : Perulangan.</li>
-              <li><code>func = nama = p1</code> : Definisi fungsi.</li>
-              <li><code>form = /rute</code> : Formulir interaktif.</li>
-              <li><code>box</code> / <code>row</code> / <code>col</code> : Tata letak UI.</li>
-              <li><code>route_get</code> / <code>route_post</code> / <code>route_put</code> / <code>route_del</code>.</li>
+              <li><code>set = name = value</code> / <code>var = name = value</code></li>
+              <li><code>print = Hello World</code></li>
+              <li><code>add = x = 10 = 5</code> (<code>sub</code>, <code>mul</code>, <code>div</code>, <code>mod</code>)</li>
+              <li><code>if = x = &gt; = 5</code> ... <code>elif = ...</code> ... <code>else</code> ... <code>end</code></li>
+              <li><code>for = i = 3</code> ... <code>end</code> / <code>while = x = &lt; = 5</code> ... <code>end</code></li>
+              <li><code>def = greet = user</code> ... <code>return = Hi user</code> ... <code>end</code></li>
+              <li><code>list = items = a = b = c</code> / <code>append = items = d</code> / <code>len = n = items</code></li>
+              <li><code>server = 8080</code> / <code>route = GET = /</code> / <code>route = POST = /send</code> / <code>show = home</code></li>
+              <li><code>get = sender = username</code> / <code>db_save = chats = msg</code> / <code>db_get = rows = chats</code></li>
             </ul>
           </div>
 
           <div class="dict-card">
-            <h4>Logika Utama (Core)</h4>
+            <h4>HTML FRONTEND (UI Elements)</h4>
             <ul>
-              <li><code>import = lib.jw</code> : Sisipkan isi file .jw dari folder.</li>
-              <li><code>import = gambar.png</code> : Muat gambar/video dari folder. Alias opsional: <code>import = gambar.png = logo</code>.</li>
-              <li><code>print = teks = var</code> : Cetak ke terminal.</li>
-              <li><code>var = nama = nilai</code> / <code>const</code> : Variabel.</li>
-              <li><code>ask = var = pertanyaan</code> : Input dialog.</li>
-              <li><code>stop</code> / <code>skip</code> / <code>call</code> / <code>return</code>.</li>
-              <li><code>add</code> / <code>sub</code> / <code>mul</code> / <code>div</code> : Format <code>add = hasil = a = b</code>.</li>
-              <li><code>random = var = max</code> / <code>round = var = nilai</code>.</li>
-              <li><code>list</code> / <code>list_add</code> / <code>list_remove</code> / <code>list_get</code>.</li>
-              <li><code>length</code> / <code>upper</code> / <code>lower</code> / <code>join</code> / <code>now</code> / <code>wait</code>.</li>
-              <li>Operator kondisi: <code>equals</code>, <code>greater_than</code>, <code>less_than</code>.</li>
-            </ul>
-          </div>
-
-          <div class="dict-card">
-            <h4>Tampilan Antarmuka (View)</h4>
-            <ul>
-              <li><code>title = Teks</code> : Judul besar (<code>&lt;h1&gt;</code>).</li>
-              <li><code>subtitle = Teks</code> : Subjudul (<code>&lt;h2&gt;</code>).</li>
-              <li><code>text = Teks</code> : Paragraf (<code>&lt;p&gt;</code>).</li>
-              <li><code>bold</code> / <code>italic</code> / <code>line</code> / <code>space</code>.</li>
-              <li><code>image = url atau nama import = alt</code> / <code>video = url atau nama import</code> / <code>link = url = label</code>.</li>
-              <li><code>input_text = field = placeholder</code>.</li>
-              <li><code>input_pass</code> / <code>input_num</code> / <code>checkbox</code> / <code>select</code>.</li>
-              <li><code>button = Label</code> : Tombol submit form / aksi.</li>
-              <li><code>text_color</code> / <code>bg_color</code> / <code>font_size</code> / <code>on_click</code>.</li>
-            </ul>
-          </div>
-
-          <div class="dict-card">
-            <h4>Server &amp; Database (Backend)</h4>
-            <ul>
-              <li><code>render = nama_view</code> : Tampilkan view ke Preview.</li>
-              <li><code>send_text = teks</code> : Kirim balasan teks.</li>
-              <li><code>send_json = k = v</code> / <code>redirect</code> / <code>status</code>.</li>
-              <li><code>get_form = var = nama_field</code> : Ambil input form.</li>
-              <li><code>get_url = var</code> : Ambil URL aktif.</li>
-              <li>DB offline (<code>localStorage</code>): <code>db_connect</code>, <code>db_table</code>, <code>db_insert</code>, <code>db_find</code>, <code>db_update</code>, <code>db_delete</code>.</li>
-              <li>Keamanan &amp; Sesi: <code>hash_pass</code>, <code>check_pass</code>, <code>session_set</code>, <code>session_get</code>, <code>session_del</code>, <code>file_read</code>, <code>file_write</code>.</li>
+              <li><code>page = home</code> ... <code>end</code></li>
+              <li><code>h1 = Main Heading</code> / <code>h2 = Sub Heading</code></li>
+              <li><code>p = Paragraph text</code> / <code>b = Bold</code> / <code>i = Italic</code></li>
+              <li><code>div</code> ... <code>end</code> / <code>row</code> ... <code>end</code> / <code>col</code> ... <code>end</code></li>
+              <li><code>hr</code> / <code>br</code> / <code>a = /link = Link Text</code></li>
+              <li><code>img = logo.png = Alt</code> / <code>video = demo.mp4</code> / <code>audio = sound.mp3</code></li>
+              <li><code>form = /send</code> ... <code>input = text = user = Name</code> / <code>textarea = msg = Message</code> / <code>button = Send</code> ... <code>end</code></li>
+              <li><code>color = blue</code> / <code>bg = #f1f5f9</code> / <code>size = 18</code> / <code>pad = 12</code></li>
             </ul>
           </div>
         </div>
@@ -897,20 +524,73 @@
   </div>
 
   <script>
-    // =========================================================================
-    // KODE DEFAULT BAHASA JAWA (.jw)
-    // =========================================================================
-    const DEFAULT_CODE = `// TAMPILAN LANGSUNG PRINT = HELLO WORLD
-print = hello world
+    const DEFAULT_CODE = `# ============================================================
+# JAWA STUDIO v2.0 - HTML (FRONTEND) + Python (BACKEND) (= Only)
+# ============================================================
 
-view = utama
-  title = hello world
-  text = Tampilan langsung dari print = hello world
+# --- BACKEND (Python): Variabel & Data Awal ---
+set = app_name = JawaCord v2.0
+set = active_channel = #general
+set = latest_msg = No messages yet
+set = total_sent = 0
+
+# --- BACKEND (Python): Server & Route GET / POST ---
+server = 8080
+  route = GET = /
+    show = home
+  end
+
+  route = POST = /send
+    get = sender = username
+    get = message = msg
+    get = channel = channel_select
+    db_save = messages = message
+    set = active_channel = channel
+    set = latest_msg = message
+    add = total_sent = total_sent = 1
+    send_text = Message sent to channel
+    show = home
+  end
+end
+
+# --- FRONTEND (HTML): Halaman Utama ---
+page = home
+  h1 = app_name
+  p = Simple community chat built with HTML + Python syntax
+  hr
+
+  row
+    div
+      h2 = Channels
+      p = #general
+      p = #python
+      p = #html-ui
+      p = #showcase
+    end
+
+    div
+      h2 = Chat Room
+      p = active_channel
+      b = Admin
+      p = Welcome to JawaCord v2.0!
+      b = Latest Message
+      p = latest_msg
+      b = Total Sent
+      p = total_sent
+    end
+
+    div
+      h2 = Send Message
+      form = /send
+        input = text = username = Your name
+        select = channel_select = #general = #python = #html-ui = #showcase
+        textarea = msg = Write your message here...
+        button = Send Message
+      end
+    end
+  end
 end`;
 
-    // =========================================================================
-    // REFERENSI DOM, KATA KUNCI, & FUNGSI UTILITAS EDITOR
-    // =========================================================================
     const $id = (id) => document.getElementById(id);
     const appShell = document.querySelector('.app-shell');
     const codeInput = $id('code-input');
@@ -936,50 +616,42 @@ end`;
     const dirInput = $id('dir-input');
 
     function hideErrorBanner() {
-      if (!errorAlertBanner) return;
-      errorAlertBanner.classList.remove('show');
+      if (errorAlertBanner) errorAlertBanner.classList.remove('show');
     }
 
     function showErrorBanner(errors) {
       if (!errorAlertBanner || !errorAlertList) return;
       errorAlertList.innerHTML = errors.map(err => `<li>${escapeHtml(err)}</li>`).join('');
       errorAlertBanner.classList.remove('show');
-      void errorAlertBanner.offsetWidth; // trigger ulang animasi motion graphic
+      void errorAlertBanner.offsetWidth;
       errorAlertBanner.classList.add('show');
     }
 
-    if (btnCloseErrorBanner) {
-      btnCloseErrorBanner.addEventListener('click', hideErrorBanner);
-    }
+    if (btnCloseErrorBanner) btnCloseErrorBanner.addEventListener('click', hideErrorBanner);
 
     const BLOCK_OPENERS = new Set([
-      'view', 'backend', 'if', 'repeat', 'while', 'func', 'form', 'box', 'row', 'col',
-      'route_get', 'route_post', 'route_put', 'route_del'
+      'page', 'server', 'route', 'if', 'elif', 'else', 'for', 'while', 'def',
+      'div', 'row', 'col', 'form'
     ]);
 
     const CTRL_WORDS = new Set([
-      'view', 'backend', 'end', 'if', 'else_if', 'else', 'repeat', 'while', 'func',
-      'form', 'box', 'row', 'col', 'route_get', 'route_post', 'route_put', 'route_del'
+      'page', 'server', 'route', 'end', 'if', 'elif', 'else', 'for', 'while',
+      'def', 'return', 'break', 'continue', 'div', 'row', 'col', 'form'
     ]);
 
-    const CORE_WORDS = new Set([
-      'import', 'print', 'var', 'const', 'ask', 'stop', 'skip', 'call', 'return',
-      'add', 'sub', 'mul', 'div', 'random', 'round',
-      'list', 'list_add', 'list_remove', 'list_get', 'length', 'upper', 'lower', 'join', 'now', 'wait',
-      'equals', 'greater_than', 'less_than'
+    const PY_WORDS = new Set([
+      'import', 'print', 'set', 'var', 'let', 'del', 'type',
+      'add', 'sub', 'mul', 'div', 'mod', 'pow', 'sqrt', 'abs', 'round', 'min', 'max', 'random',
+      'list', 'append', 'remove', 'get_item', 'set_item', 'sort', 'reverse', 'len', 'join', 'split',
+      'upper', 'lower', 'now', 'get', 'show', 'send_text', 'send_json', 'redirect',
+      'db_connect', 'db_table', 'db_save', 'db_get', 'db_update', 'db_delete',
+      'assert', 'log', 'test'
     ]);
 
-    const VIEW_WORDS = new Set([
-      'title', 'subtitle', 'text', 'bold', 'italic', 'line', 'space',
-      'image', 'video', 'link', 'form', 'input_text', 'input_pass', 'input_num',
-      'checkbox', 'select', 'button', 'text_color', 'bg_color', 'font_size', 'on_click'
-    ]);
-
-    const BACKEND_WORDS = new Set([
-      'route_get', 'route_post', 'route_put', 'route_del',
-      'render', 'send_text', 'send_json', 'redirect', 'status', 'get_form', 'get_url',
-      'db_connect', 'db_table', 'db_insert', 'db_find', 'db_update', 'db_delete',
-      'hash_pass', 'check_pass', 'session_set', 'session_get', 'session_del', 'file_read', 'file_write'
+    const HTML_WORDS = new Set([
+      'h1', 'h2', 'h3', 'p', 'b', 'i', 'span', 'hr', 'br',
+      'img', 'video', 'audio', 'a', 'button', 'input', 'textarea', 'select',
+      'color', 'bg', 'size', 'pad', 'margin', 'width', 'height', 'border', 'radius'
     ]);
 
     function escapeHtml(str) {
@@ -993,7 +665,7 @@ end`;
     function highlightCode(text) {
       return text.split('\n').map((line) => {
         const trimmed = line.trim();
-        if (trimmed.startsWith('//')) {
+        if (trimmed.startsWith('#') || trimmed.startsWith('//')) {
           return `<span class="tok-comment">${escapeHtml(line)}</span>`;
         }
         const parts = line.split('=');
@@ -1004,12 +676,11 @@ end`;
           let cls = '';
           if (idx === 0) {
             if (CTRL_WORDS.has(core)) cls = 'tok-ctrl';
-            else if (CORE_WORDS.has(core)) cls = 'tok-core';
-            else if (VIEW_WORDS.has(core)) cls = 'tok-view';
-            else if (BACKEND_WORDS.has(core)) cls = 'tok-backend';
+            else if (PY_WORDS.has(core)) cls = 'tok-py';
+            else if (HTML_WORDS.has(core)) cls = 'tok-html';
           } else {
             if (CTRL_WORDS.has(core)) cls = 'tok-ctrl';
-            else if (CORE_WORDS.has(core)) cls = 'tok-core';
+            else if (PY_WORDS.has(core)) cls = 'tok-py';
             else if (core.startsWith('/')) cls = 'tok-route';
             else if (/^-?\d+(\.\d+)?$/.test(core)) cls = 'tok-num';
           }
@@ -1058,14 +729,8 @@ end`;
       consoleBody.scrollTop = consoleBody.scrollHeight;
     }
 
-    function clearConsole() {
-      consoleBody.innerHTML = '';
-    }
-
-    function toast(msg) {
-      statusLeft.textContent = msg;
-      logMsg(msg, 'warn');
-    }
+    function clearConsole() { consoleBody.innerHTML = ''; }
+    function toast(msg) { statusLeft.textContent = msg; logMsg(msg, 'warn'); }
 
     function resolveValue(tok, env) {
       if (tok === undefined || tok === null) return '';
@@ -1083,9 +748,12 @@ end`;
       const a = resolveValue(leftTok, env);
       const b = resolveValue(rightTok, env);
       const op = String(opTok || '').trim();
-      if (op === 'equals') return String(a) === String(b);
-      if (op === 'greater_than') return Number(a) > Number(b);
-      if (op === 'less_than') return Number(a) < Number(b);
+      if (op === '==' || op === 'equals') return String(a) === String(b);
+      if (op === '!=' || op === 'not_equals') return String(a) !== String(b);
+      if (op === '>' || op === 'greater_than') return Number(a) > Number(b);
+      if (op === '<' || op === 'less_than') return Number(a) < Number(b);
+      if (op === '>=') return Number(a) >= Number(b);
+      if (op === '<=') return Number(a) <= Number(b);
       return Boolean(a);
     }
 
@@ -1093,25 +761,12 @@ end`;
       return parts.slice(startIdx).map(p => String(resolveValue(p, env))).join(' ');
     }
 
-    // =========================================================================
-    // PROYEK / FOLDER / TAB (seperti VS Code)
-    // =========================================================================
-    const state = {
-      root: null,            // node folder utama (null = belum ada folder terbuka)
-      index: new Map(),      // path -> node
-      expanded: new Set(['']),
-      selDir: '',            // folder terpilih untuk file/folder baru
-      tabs: [],
-      cur: null,
-      count: 0
-    };
-
+    const state = { root: null, index: new Map(), expanded: new Set(['']), selDir: '', tabs: [], cur: null, count: 0 };
     const TEXT_EXT = /\.(jw|txt|md|json|html?|css|js|csv)$/i;
     const MEDIA_EXT = /\.(png|jpe?g|gif|webp|svg|bmp|mp4|webm|ogv)$/i;
     const VIDEO_EXT = /\.(mp4|webm|ogv)$/i;
     const isText = (n) => TEXT_EXT.test(n);
     const isMedia = (n) => MEDIA_EXT.test(n);
-
     const dirOf = (p) => (p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
     function normPath(p) {
       const out = [];
@@ -1123,7 +778,6 @@ end`;
       return out.join('/');
     }
 
-    // Mencari file HANYA di dalam folder yang sedang dibuka.
     function findNode(spec, baseDir) {
       if (!state.root) return null;
       const a = normPath((baseDir ? baseDir + '/' : '') + spec);
@@ -1143,9 +797,7 @@ end`;
 
     async function readNode(node) {
       if (node.text !== undefined) return node.text;
-      let f = null;
-      if (node.file) f = node.file;
-      else if (node.handle) f = await node.handle.getFile();
+      let f = node.file || (node.handle ? await node.handle.getFile() : null);
       const txt = f ? await f.text() : '';
       node.text = txt;
       return txt;
@@ -1153,27 +805,18 @@ end`;
 
     async function assetUrl(node) {
       if (node.url) return node.url;
-      let f = null;
-      if (node.file) f = node.file;
-      else if (node.handle) f = await node.handle.getFile();
+      let f = node.file || (node.handle ? await node.handle.getFile() : null);
       if (!f) throw new Error(`Tidak bisa membaca ${node.path}`);
       node.url = URL.createObjectURL(f);
       return node.url;
     }
 
-    // ---- Membuka folder ----
     async function scanDir(node, depth) {
       node.children = [];
       for await (const [name, h] of node.handle.entries()) {
         if (name.startsWith('.') || name === 'node_modules') continue;
         if (state.count++ > 5000) break;
-        const ch = {
-          name,
-          kind: h.kind === 'directory' ? 'dir' : 'file',
-          handle: h,
-          path: node.path ? node.path + '/' + name : name,
-          parent: node
-        };
+        const ch = { name, kind: h.kind === 'directory' ? 'dir' : 'file', handle: h, path: node.path ? node.path + '/' + name : name, parent: node };
         if (ch.kind === 'dir') ch.children = [];
         node.children.push(ch);
         state.index.set(ch.path, ch);
@@ -1206,7 +849,7 @@ end`;
           if (e.name !== 'AbortError') logMsg(`[FOLDER] Gagal membuka folder: ${e.message}`, 'error');
         }
       } else {
-        dirInput.click(); // cadangan: pilih folder lewat input (hanya-baca)
+        dirInput.click();
       }
     }
 
@@ -1245,28 +888,26 @@ end`;
       });
       sortAll(state.root);
       afterOpenFolder();
-      logMsg('[FOLDER] Mode baca-saja (browser ini tidak mendukung menulis ke folder). Simpan akan mengunduh file.', 'warn');
     });
 
-    // ---- Pohon folder ----
     function renderTree() {
       if (!state.root) {
         exRoot.textContent = '—';
-        treeEl.innerHTML = '<div class="ex-empty">Belum ada folder terbuka.<br>Klik 📂 untuk membuka folder proyekmu.</div>';
+        treeEl.innerHTML = '<div class="ex-empty">Belum ada folder terbuka.<br>Klik Dir untuk membuka folder proyekmu.</div>';
         return;
       }
-      exRoot.textContent = '📂 ' + state.root.name + (state.selDir ? ' / ' + state.selDir : '');
+      exRoot.textContent = state.root.name + (state.selDir ? ' / ' + state.selDir : '');
       const rows = [];
       const walk = (node, depth) => node.children.forEach((ch) => {
         const isDir = ch.kind === 'dir';
         const open = state.expanded.has(ch.path);
-        const icon = isDir ? (open ? '📂' : '📁') : (isMedia(ch.name) ? '🖼️' : '📄');
+        const icon = isDir ? (open ? '[DIR]' : '[dir]') : '[.jw]';
         const cls = 'ex-row' + (ch === state.cur ? ' sel' : '') + (isDir && ch.path === state.selDir ? ' dirsel' : '');
-        rows.push(`<div class="${cls}" data-p="${escapeHtml(ch.path)}" style="padding-left:${8 + depth * 14}px">${icon} ${escapeHtml(ch.name)}${ch.dirty ? ' ●' : ''}</div>`);
+        rows.push(`<div class="${cls}" data-p="${escapeHtml(ch.path)}" style="padding-left:${8 + depth * 14}px">${icon} ${escapeHtml(ch.name)}${ch.dirty ? ' *' : ''}</div>`);
         if (isDir && open) walk(ch, depth + 1);
       });
       walk(state.root, 0);
-      treeEl.innerHTML = rows.join('') || '<div class="ex-empty">Folder kosong. Klik ＋📄 untuk membuat file.</div>';
+      treeEl.innerHTML = rows.join('') || '<div class="ex-empty">Folder kosong.</div>';
     }
 
     treeEl.addEventListener('click', async (e) => {
@@ -1287,14 +928,11 @@ end`;
 
     exRoot.addEventListener('click', () => { state.selDir = ''; renderTree(); });
 
-    // ---- Tab dan buka file ----
-    function stashCurrent() {
-      if (state.cur) state.cur.text = codeInput.value;
-    }
+    function stashCurrent() { if (state.cur) state.cur.text = codeInput.value; }
 
     function renderTabs() {
       tabsEl.innerHTML = state.tabs.map((n, i) =>
-        `<div class="tab${n === state.cur ? ' on' : ''}" data-i="${i}">${escapeHtml(n.name)}${n.dirty ? ' ●' : ''}<span class="x" data-x="${i}">✕</span></div>`
+        `<div class="tab${n === state.cur ? ' on' : ''}" data-i="${i}">${escapeHtml(n.name)}${n.dirty ? ' *' : ''}<span class="x" data-x="${i}">x</span></div>`
       ).join('');
     }
 
@@ -1326,8 +964,7 @@ end`;
       stashCurrent();
       if (!state.tabs.includes(node)) state.tabs.push(node);
       state.cur = node;
-      const txt = await readNode(node);
-      codeInput.value = txt;
+      codeInput.value = await readNode(node);
       syncEditorUI();
       filenameInput.value = node.name;
       filenameInput.readOnly = !node.untitled;
@@ -1337,7 +974,7 @@ end`;
       updateCursorStatus();
     }
 
-    function newUntitled(name = 'app.jw', text = '// file baru\n') {
+    function newUntitled(name = 'app.jw', text = '# new file\n') {
       const node = { name, kind: 'file', path: name, untitled: true, text };
       state.tabs.push(node);
       return openNode(node);
@@ -1347,7 +984,7 @@ end`;
       const n = state.tabs[i];
       if (!n) return;
       if (n.dirty && !confirm(`${n.name} belum disimpan. Tutup tanpa menyimpan?`)) return;
-      if (n.dirty && (n.handle || n.file)) delete n.text; // buang perubahan, baca ulang dari disk nanti
+      if (n.dirty && (n.handle || n.file)) delete n.text;
       n.dirty = false;
       state.tabs.splice(i, 1);
       if (n === state.cur) {
@@ -1360,14 +997,12 @@ end`;
       renderTree();
     }
 
-    // ---- Membuat file / folder baru ----
     async function createIn(dir, name, kind, text, openIt = true) {
       const node = { name, kind, path: dir.path ? dir.path + '/' + name : name, parent: dir };
       if (kind === 'dir') node.children = [];
       if (dir.handle && dir.handle.getFileHandle) {
-        if (kind === 'dir') {
-          node.handle = await dir.handle.getDirectoryHandle(name, { create: true });
-        } else {
+        if (kind === 'dir') node.handle = await dir.handle.getDirectoryHandle(name, { create: true });
+        else {
           node.handle = await dir.handle.getFileHandle(name, { create: true });
           const w = await node.handle.createWritable();
           await w.write(text || '');
@@ -1375,7 +1010,7 @@ end`;
           node.text = text || '';
         }
       } else {
-        node.virtual = true; // folder mode baca-saja: file baru hanya ada di memori
+        node.virtual = true;
         if (kind === 'file') node.text = text || '';
       }
       dir.children.push(node);
@@ -1390,22 +1025,22 @@ end`;
     function askName(label, def) {
       const name = (prompt(label, def) || '').trim();
       if (!name) return '';
-      if (/[\\/:*?"<>|]/.test(name)) { toast('Nama tidak valid: jangan pakai \\ / : * ? " < > |'); return ''; }
+      if (/[\\/:*?"<>|]/.test(name)) { toast('Nama tidak valid: jangan pakai \ / : * ? " < > |'); return ''; }
       return name;
     }
 
     async function newFile() {
-      if (!state.root) { toast('Buka folder dulu (klik 📂) sebelum menambah file.'); return; }
-      const name = askName('Nama file baru (contoh: halaman.jw):', 'baru.jw');
+      if (!state.root) { toast('Buka folder dulu sebelum menambah file.'); return; }
+      const name = askName('Nama file baru (contoh: page.jw):', 'page.jw');
       if (!name) return;
       const dir = state.index.get(state.selDir) || state.root;
       if (dir.children.some(c => c.name === name)) { toast(`Sudah ada "${name}" di folder itu.`); return; }
-      try { await createIn(dir, name, 'file', /\.jw$/i.test(name) ? '// file baru\n' : ''); }
+      try { await createIn(dir, name, 'file', /\.jw$/i.test(name) ? '# new .jw file\n' : ''); }
       catch (e) { logMsg(`[FILE] Gagal membuat file: ${e.message}`, 'error'); }
     }
 
     async function newDir() {
-      if (!state.root) { toast('Buka folder dulu (klik 📂) sebelum menambah folder.'); return; }
+      if (!state.root) { toast('Buka folder dulu sebelum menambah folder.'); return; }
       const name = askName('Nama folder baru:', 'folder-baru');
       if (!name) return;
       const dir = state.index.get(state.selDir) || state.root;
@@ -1436,7 +1071,6 @@ end`;
       logMsg('[FOLDER] Folder dimuat ulang.', 'success');
     }
 
-    // ---- Menyimpan ----
     function downloadText(name, text) {
       const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1485,17 +1119,13 @@ end`;
           n.dirty = false;
           renderTabs();
           renderTree();
-          logMsg(`[FILE] Berhasil mengunduh ${n.name} (folder ini mode baca-saja)`, 'warn');
+          logMsg(`[FILE] Berhasil mengunduh ${n.name}`, 'warn');
         }
       } catch (e) {
         logMsg(`[FILE] Gagal menyimpan: ${e.message}`, 'error');
       }
     }
 
-    // =========================================================================
-    // IMPORT: .jw disisipkan, gambar/video dimuat dari folder yang dibuka
-    // =========================================================================
-    // out = { lines: [], origins: [], errors: [] }
     async function collect(text, label, baseDir, chain, out) {
       const ls = text.split('\n');
       for (let i = 0; i < ls.length; i++) {
@@ -1506,20 +1136,18 @@ end`;
           if (p[0] === 'import') {
             const spec = p[1];
             if (!spec) {
-              out.errors.push(`${label} baris ${i + 1}: import butuh nama file. Contoh: import = gambar.png`);
+              out.errors.push(`${label} line ${i + 1}: import needs a file name.`);
               continue;
             }
-            const where = state.root
-              ? `(dicari di folder ${state.root.name})`
-              : '(belum ada folder terbuka, klik 📂 Buka Folder dulu)';
+            const where = state.root ? `(folder ${state.root.name})` : '(no folder open)';
             const node = findNode(spec, baseDir);
             if (!node) {
-              out.errors.push(`${label} baris ${i + 1}: File import tidak ditemukan: ${spec} ${where}`);
+              out.errors.push(`${label} line ${i + 1}: Import file not found: ${spec} ${where}`);
               continue;
             }
             if (/\.jw$/i.test(spec)) {
               if (chain.includes(node)) {
-                out.errors.push(`${label} baris ${i + 1}: Import berputar (circular): ${spec}`);
+                out.errors.push(`${label} line ${i + 1}: Circular import: ${spec}`);
                 continue;
               }
               const txt = await readNode(node);
@@ -1527,7 +1155,7 @@ end`;
               continue;
             }
             if (!isMedia(spec)) {
-              out.errors.push(`${label} baris ${i + 1}: Tipe file import tidak didukung: ${spec} (pakai .jw, gambar, atau video)`);
+              out.errors.push(`${label} line ${i + 1}: Unsupported import type: ${spec}`);
               continue;
             }
             const url = await assetUrl(node);
@@ -1546,97 +1174,76 @@ end`;
       }
     }
 
-    // Strict Syntax & Zone Validator
-    function validateJawaCode(lines, origins) {
+    function validateSyntax(lines, origins) {
       const errors = [];
       const stack = [];
-      const forbiddenRegex = /["',{};]/;
-      const at = (idx) => (origins && origins[idx] ? `${origins[idx].file} baris ${origins[idx].line}` : `Baris ${idx + 1}`);
+      const forbiddenRegex = /["',{}<>;]/;
+      const at = (idx) => (origins && origins[idx] ? `${origins[idx].file} line ${origins[idx].line}` : `Line ${idx + 1}`);
 
       lines.forEach((rawLine, idx) => {
         const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith('//')) return;
-
-        // Rule 1: Tanpa tanda petik, koma, kurung kurawal, titik koma
+        if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) return;
         if (forbiddenRegex.test(trimmed)) {
-          errors.push(`${at(idx)}: Pelanggaran aturan ketat! Dilarang memakai tanda petik (" / '), koma (,), kurung kurawal ({}), atau titik koma (;).`);
+          errors.push(`${at(idx)}: Use only = separator. Quotes, commas, braces, < > and ; are not allowed.`);
           return;
         }
-
         const parts = trimmed.split('=').map(s => s.trim());
         const cmd = parts[0];
-        const currentZone = stack.find(b => b.cmd === 'view' || b.cmd === 'backend')?.cmd || 'core';
-
-        // Rule 4: Pemisahan zona mutlak
-        if (currentZone === 'view' && BACKEND_WORDS.has(cmd)) {
-          errors.push(`${at(idx)}: Sintaks Backend "${cmd}" DILARANG berada di dalam blok view!`);
-        }
-        if (currentZone === 'backend' && VIEW_WORDS.has(cmd)) {
-          errors.push(`${at(idx)}: Sintaks View "${cmd}" DILARANG berada di dalam blok backend!`);
-        }
 
         if (cmd === 'end') {
-          if (stack.length === 0) {
-            errors.push(`${at(idx)}: Penutup "end" berlebih tanpa blok pembuka.`);
-          } else {
-            stack.pop();
-          }
+          if (stack.length === 0) errors.push(`${at(idx)}: Unexpected "end" with no open block.`);
+          else stack.pop();
         } else if (BLOCK_OPENERS.has(cmd)) {
-          stack.push({ cmd, idx });
+          if (cmd === 'elif' || cmd === 'else') {
+            if (stack.length === 0 || stack[stack.length - 1].cmd !== 'if') {
+              errors.push(`${at(idx)}: "${cmd}" must be inside an "if" block.`);
+            }
+          } else {
+            stack.push({ cmd, idx });
+          }
         }
       });
 
       stack.forEach(unclosed => {
-        errors.push(`${at(unclosed.idx)}: Blok "${unclosed.cmd}" belum ditutup dengan "end".`);
+        errors.push(`${at(unclosed.idx)}: Block "${unclosed.cmd}" is missing "end".`);
       });
 
       return errors;
     }
 
-    // Runtime state for last run
     const runtime = {
       env: {},
-      views: {},
-      routes: { GET: {}, POST: {}, PUT: {}, DEL: {} },
+      pages: {},
+      funcs: {},
+      routes: { GET: {}, POST: {}, PUT: {}, DELETE: {}, PATCH: {} },
       assets: {},
       activeDb: 'jawa_db',
       currentUrl: '/'
     };
 
-    function getDbKey(table) {
-      return `jw_db_${runtime.activeDb}_${table}`;
-    }
-
+    function getDbKey(table) { return `jw_db_${runtime.activeDb}_${table}`; }
     function readTable(table) {
-      try {
-        return JSON.parse(localStorage.getItem(getDbKey(table)) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(getDbKey(table)) || '[]'); }
+      catch { return []; }
     }
-
     function writeTable(table, rows) {
-      try {
-        localStorage.setItem(getDbKey(table), JSON.stringify(rows));
-      } catch {
-        // ignore storage quota errors
-      }
+      try { localStorage.setItem(getDbKey(table), JSON.stringify(rows)); }
+      catch {}
     }
 
-    function renderViewByName(viewName) {
-      const viewLines = runtime.views[viewName];
-      if (!viewLines) {
-        logMsg(`Error: View "${viewName}" tidak ditemukan.`, 'error');
+    function renderPageByName(pageName) {
+      const pageLines = runtime.pages[pageName];
+      if (!pageLines) {
+        logMsg(`Error: Page "${pageName}" not found.`, 'error');
         return;
       }
-
       previewBody.innerHTML = '';
       const containerStack = [previewBody];
-      let currentStyle = { color: '', bg: '', fontSize: '' };
+      let currentStyle = { color: '', bg: '', size: '' };
 
-      viewLines.forEach((rawLine) => {
+      pageLines.forEach((rawLine) => {
         const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith('//')) return;
+        if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) return;
         const parts = trimmed.split('=').map(s => s.trim());
         const cmd = parts[0];
         const parent = containerStack[containerStack.length - 1];
@@ -1645,19 +1252,25 @@ end`;
           if (containerStack.length > 1) containerStack.pop();
           return;
         }
-
-        if (cmd === 'text_color') { currentStyle.color = parts[1] || ''; return; }
-        if (cmd === 'bg_color') { currentStyle.bg = parts[1] || ''; return; }
-        if (cmd === 'font_size') { currentStyle.fontSize = parts[1] || ''; return; }
+        if (cmd === 'color') { currentStyle.color = parts[1] || ''; return; }
+        if (cmd === 'bg') { currentStyle.bg = parts[1] || ''; return; }
+        if (cmd === 'size') { currentStyle.size = parts[1] || ''; return; }
+        if (['pad', 'margin', 'width', 'height', 'border', 'radius'].includes(cmd)) {
+          const targetEl = parent !== previewBody ? parent : previewBody;
+          const propMap = { pad: 'padding', radius: 'border-radius' };
+          const val = joinParts(parts, 1, runtime.env);
+          targetEl.style.setProperty(propMap[cmd] || cmd, /^\d+$/.test(val) ? `${val}px` : val);
+          return;
+        }
 
         const applyStyle = (el) => {
           if (currentStyle.color) el.style.color = currentStyle.color;
           if (currentStyle.bg) el.style.backgroundColor = currentStyle.bg;
-          if (currentStyle.fontSize) el.style.fontSize = currentStyle.fontSize.endsWith('px') ? currentStyle.fontSize : `${currentStyle.fontSize}px`;
+          if (currentStyle.size) el.style.fontSize = currentStyle.size.endsWith('px') ? currentStyle.size : `${currentStyle.size}px`;
         };
 
         if (cmd === 'form') {
-          const actionRoute = parts[1] || '/simpan';
+          const actionRoute = parts[1] || '/submit';
           const form = document.createElement('form');
           form.className = 'jw-form';
           form.addEventListener('submit', (e) => {
@@ -1669,43 +1282,45 @@ end`;
           });
           parent.appendChild(form);
           containerStack.push(form);
-        } else if (cmd === 'box' || cmd === 'row' || cmd === 'col') {
+        } else if (cmd === 'div' || cmd === 'row' || cmd === 'col') {
           const div = document.createElement('div');
-          div.className = cmd === 'box' ? 'jw-box' : (cmd === 'row' ? 'jw-row' : 'jw-col');
+          div.className = cmd === 'row' ? 'jw-row' : (cmd === 'col' ? 'jw-col' : 'jw-box');
           applyStyle(div);
           parent.appendChild(div);
           containerStack.push(div);
-        } else if (cmd === 'title') {
+        } else if (cmd === 'h1') {
           const h1 = document.createElement('h1');
           h1.textContent = joinParts(parts, 1, runtime.env);
           applyStyle(h1);
           parent.appendChild(h1);
-        } else if (cmd === 'subtitle') {
-          const h2 = document.createElement('h2');
-          h2.textContent = joinParts(parts, 1, runtime.env);
-          applyStyle(h2);
-          parent.appendChild(h2);
-        } else if (cmd === 'text') {
-          const p = document.createElement('p');
-          p.textContent = joinParts(parts, 1, runtime.env);
-          applyStyle(p);
-          parent.appendChild(p);
-        } else if (cmd === 'bold') {
+        } else if (cmd === 'h2' || cmd === 'h3') {
+          const h = document.createElement(cmd);
+          h.textContent = joinParts(parts, 1, runtime.env);
+          applyStyle(h);
+          parent.appendChild(h);
+        } else if (cmd === 'p' || cmd === 'span') {
+          const el = document.createElement(cmd);
+          el.textContent = joinParts(parts, 1, runtime.env);
+          applyStyle(el);
+          parent.appendChild(el);
+        } else if (cmd === 'b') {
           const b = document.createElement('p');
           b.innerHTML = `<strong>${escapeHtml(joinParts(parts, 1, runtime.env))}</strong>`;
+          applyStyle(b);
           parent.appendChild(b);
-        } else if (cmd === 'italic') {
+        } else if (cmd === 'i') {
           const em = document.createElement('p');
           em.innerHTML = `<em>${escapeHtml(joinParts(parts, 1, runtime.env))}</em>`;
+          applyStyle(em);
           parent.appendChild(em);
-        } else if (cmd === 'line') {
+        } else if (cmd === 'hr') {
           parent.appendChild(document.createElement('hr'));
-        } else if (cmd === 'space') {
+        } else if (cmd === 'br') {
           parent.appendChild(document.createElement('br'));
-        } else if (cmd === 'image') {
+        } else if (cmd === 'img') {
           const img = document.createElement('img');
           img.src = runtime.assets[parts[1]] || parts[1] || '';
-          img.alt = parts[2] || 'Gambar';
+          img.alt = parts[2] || 'Image';
           img.style.maxWidth = '100%';
           img.style.borderRadius = '8px';
           parent.appendChild(img);
@@ -1716,34 +1331,35 @@ end`;
           v.style.maxWidth = '100%';
           v.style.borderRadius = '8px';
           parent.appendChild(v);
-        } else if (cmd === 'link') {
+        } else if (cmd === 'audio') {
+          const au = document.createElement('audio');
+          au.src = runtime.assets[parts[1]] || parts[1] || '';
+          au.controls = true;
+          parent.appendChild(au);
+        } else if (cmd === 'a') {
           const a = document.createElement('a');
           a.href = parts[1] || '#';
-          a.textContent = parts[2] || parts[1] || 'Tautan';
+          a.textContent = parts[2] || parts[1] || 'Link';
           a.style.color = '#0e639c';
           parent.appendChild(a);
-        } else if (cmd === 'input_text' || cmd === 'input_pass' || cmd === 'input_num') {
+        } else if (cmd === 'input') {
           const inp = document.createElement('input');
           inp.className = 'jw-input';
-          inp.name = parts[1] || 'field';
-          inp.placeholder = parts.slice(2).join(' ') || '';
-          inp.type = cmd === 'input_pass' ? 'password' : (cmd === 'input_num' ? 'number' : 'text');
+          const iType = parts[1] || 'text';
+          inp.type = ['text', 'password', 'number', 'email'].includes(iType) ? iType : 'text';
+          inp.name = parts[2] || 'field';
+          inp.placeholder = parts.slice(3).join(' ') || '';
           parent.appendChild(inp);
-        } else if (cmd === 'checkbox') {
-          const label = document.createElement('label');
-          label.style.display = 'flex';
-          label.style.alignItems = 'center';
-          label.style.gap = '8px';
-          const chk = document.createElement('input');
-          chk.type = 'checkbox';
-          chk.name = parts[1] || 'cek';
-          label.appendChild(chk);
-          label.appendChild(document.createTextNode(parts.slice(2).join(' ') || parts[1] || 'Pilihan'));
-          parent.appendChild(label);
+        } else if (cmd === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.className = 'jw-input';
+          ta.name = parts[1] || 'message';
+          ta.placeholder = parts.slice(2).join(' ') || '';
+          parent.appendChild(ta);
         } else if (cmd === 'select') {
           const sel = document.createElement('select');
           sel.className = 'jw-select';
-          sel.name = parts[1] || 'pilihan';
+          sel.name = parts[1] || 'option';
           parts.slice(2).forEach(optVal => {
             const opt = document.createElement('option');
             opt.value = optVal;
@@ -1755,7 +1371,7 @@ end`;
           const btn = document.createElement('button');
           btn.className = 'jw-btn';
           btn.type = parent.tagName === 'FORM' ? 'submit' : 'button';
-          btn.textContent = joinParts(parts, 1, runtime.env) || 'Kirim';
+          btn.textContent = joinParts(parts, 1, runtime.env) || 'Submit';
           applyStyle(btn);
           parent.appendChild(btn);
         }
@@ -1765,23 +1381,21 @@ end`;
     function executeStatements(stmtLines, formData = {}) {
       for (let i = 0; i < stmtLines.length; i++) {
         const trimmed = stmtLines[i].trim();
-        if (!trimmed || trimmed.startsWith('//')) continue;
+        if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) continue;
         const parts = trimmed.split('=').map(s => s.trim());
         const cmd = parts[0];
 
         if (cmd === 'import') {
-          // gambar/video sudah dimuat sebelum program berjalan (lihat collect)
+          // handled in collect()
         } else if (cmd === 'print') {
           logMsg(joinParts(parts, 1, runtime.env), 'print');
-        } else if (cmd === 'var' || cmd === 'const') {
+        } else if (['set', 'var', 'let'].includes(cmd)) {
           if (parts[1]) runtime.env[parts[1]] = resolveValue(parts[2], runtime.env);
-        } else if (cmd === 'ask') {
-          const varName = parts[1];
-          const promptText = joinParts(parts, 2, runtime.env) || 'Masukkan nilai';
-          logMsg(`[ASK] ${promptText} (isi lewat form / input)`, 'warn');
-          if (varName && !Object.prototype.hasOwnProperty.call(runtime.env, varName)) {
-            runtime.env[varName] = '';
-          }
+        } else if (cmd === 'del') {
+          delete runtime.env[parts[1]];
+        } else if (cmd === 'type') {
+          const v = resolveValue(parts[2], runtime.env);
+          runtime.env[parts[1]] = Array.isArray(v) ? 'list' : typeof v;
         } else if (cmd === 'add') {
           runtime.env[parts[1]] = resolveNumber(parts[2], runtime.env) + resolveNumber(parts[3], runtime.env);
         } else if (cmd === 'sub') {
@@ -1791,87 +1405,135 @@ end`;
         } else if (cmd === 'div') {
           const d = resolveNumber(parts[3], runtime.env);
           runtime.env[parts[1]] = d === 0 ? 0 : resolveNumber(parts[2], runtime.env) / d;
+        } else if (cmd === 'mod') {
+          runtime.env[parts[1]] = resolveNumber(parts[2], runtime.env) % (resolveNumber(parts[3], runtime.env) || 1);
+        } else if (cmd === 'pow') {
+          runtime.env[parts[1]] = Math.pow(resolveNumber(parts[2], runtime.env), resolveNumber(parts[3], runtime.env));
+        } else if (cmd === 'sqrt') {
+          runtime.env[parts[1]] = Math.sqrt(Math.max(0, resolveNumber(parts[2], runtime.env)));
+        } else if (cmd === 'abs') {
+          runtime.env[parts[1]] = Math.abs(resolveNumber(parts[2], runtime.env));
+        } else if (cmd === 'round') {
+          runtime.env[parts[1]] = Math.round(resolveNumber(parts[2], runtime.env));
+        } else if (cmd === 'min' || cmd === 'max') {
+          const vals = parts.slice(2).map(x => resolveNumber(x, runtime.env));
+          runtime.env[parts[1]] = cmd === 'min' ? Math.min(...vals) : Math.max(...vals);
         } else if (cmd === 'random') {
           const max = resolveNumber(parts[2], runtime.env) || 100;
           runtime.env[parts[1]] = Math.floor(Math.random() * max);
-        } else if (cmd === 'round') {
-          runtime.env[parts[1]] = Math.round(resolveNumber(parts[2], runtime.env));
         } else if (cmd === 'upper') {
           runtime.env[parts[1]] = String(resolveValue(parts[2], runtime.env)).toUpperCase();
         } else if (cmd === 'lower') {
           runtime.env[parts[1]] = String(resolveValue(parts[2], runtime.env)).toLowerCase();
-        } else if (cmd === 'length') {
+        } else if (cmd === 'len') {
           const v = resolveValue(parts[2], runtime.env);
           runtime.env[parts[1]] = Array.isArray(v) ? v.length : String(v).length;
         } else if (cmd === 'list') {
           runtime.env[parts[1]] = parts.slice(2).map(p => resolveValue(p, runtime.env));
-        } else if (cmd === 'list_add') {
+        } else if (cmd === 'append') {
           if (!Array.isArray(runtime.env[parts[1]])) runtime.env[parts[1]] = [];
           runtime.env[parts[1]].push(resolveValue(parts[2], runtime.env));
-        } else if (cmd === 'list_remove') {
+        } else if (cmd === 'remove') {
           if (Array.isArray(runtime.env[parts[1]])) {
             const target = String(resolveValue(parts[2], runtime.env));
             runtime.env[parts[1]] = runtime.env[parts[1]].filter(item => String(item) !== target);
           }
-        } else if (cmd === 'list_get') {
+        } else if (cmd === 'get_item') {
           const arr = runtime.env[parts[2]];
           const idx = resolveNumber(parts[3], runtime.env);
           runtime.env[parts[1]] = Array.isArray(arr) && idx >= 0 && idx < arr.length ? arr[idx] : '';
+        } else if (cmd === 'set_item') {
+          if (Array.isArray(runtime.env[parts[1]])) runtime.env[parts[1]][resolveNumber(parts[2], runtime.env)] = resolveValue(parts[3], runtime.env);
+        } else if (cmd === 'sort') {
+          if (Array.isArray(runtime.env[parts[1]])) runtime.env[parts[1]] = [...runtime.env[parts[1]]].sort();
+        } else if (cmd === 'reverse') {
+          if (Array.isArray(runtime.env[parts[1]])) runtime.env[parts[1]] = [...runtime.env[parts[1]]].reverse();
+        } else if (cmd === 'split') {
+          runtime.env[parts[1]] = String(resolveValue(parts[2], runtime.env)).split(String(resolveValue(parts[3] ?? ' ', runtime.env)));
         } else if (cmd === 'join') {
           const arr = runtime.env[parts[2]];
           const sep = parts[3] !== undefined ? String(resolveValue(parts[3], runtime.env)) : ' ';
           runtime.env[parts[1]] = Array.isArray(arr) ? arr.join(sep) : String(arr || '');
         } else if (cmd === 'now') {
-          runtime.env[parts[1]] = new Date().toLocaleString('id-ID');
-        } else if (cmd === 'repeat') {
-          const count = Math.min(Math.max(0, Math.floor(resolveNumber(parts[1], runtime.env))), 100);
+          runtime.env[parts[1]] = new Date().toLocaleString();
+        } else if (cmd === 'for') {
+          const count = Math.min(Math.max(0, Math.floor(resolveNumber(parts[2], runtime.env))), 100);
+          const loopVar = parts[1] || 'i';
           const loopBody = [];
           let depth = 1;
           i++;
           while (i < stmtLines.length && depth > 0) {
             const subCmd = stmtLines[i].trim().split('=')[0].trim();
-            if (BLOCK_OPENERS.has(subCmd)) depth++;
-            else if (subCmd === 'end') {
-              depth--;
-              if (depth === 0) break;
-            }
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') depth++;
+            else if (subCmd === 'end' && --depth === 0) break;
             loopBody.push(stmtLines[i]);
             i++;
           }
           for (let r = 0; r < count; r++) {
-            runtime.env.index = r;
+            runtime.env[loopVar] = r;
             executeStatements(loopBody, formData);
           }
-        } else if (cmd === 'if') {
-          const cond = evalCondition(parts[1], parts[2], parts[3], runtime.env);
-          const trueBlock = [];
-          const falseBlock = [];
-          let inElse = false;
+        } else if (cmd === 'while') {
+          let guard = 0;
+          const loopBody = [];
           let depth = 1;
           i++;
           while (i < stmtLines.length && depth > 0) {
-            const sub = stmtLines[i].trim();
-            const subCmd = sub.split('=')[0].trim();
-            if (BLOCK_OPENERS.has(subCmd)) depth++;
-            else if (subCmd === 'end') {
-              depth--;
-              if (depth === 0) break;
-            } else if (subCmd === 'else' && depth === 1) {
-              inElse = true;
-              i++;
-              continue;
-            }
-            if (inElse) falseBlock.push(stmtLines[i]);
-            else trueBlock.push(stmtLines[i]);
+            const subCmd = stmtLines[i].trim().split('=')[0].trim();
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') depth++;
+            else if (subCmd === 'end' && --depth === 0) break;
+            loopBody.push(stmtLines[i]);
             i++;
           }
-          executeStatements(cond ? trueBlock : falseBlock, formData);
-        } else if (cmd === 'render') {
-          renderViewByName(parts[1]);
-        } else if (cmd === 'get_form') {
+          while (evalCondition(parts[1], parts[2], parts[3], runtime.env) && guard++ < 100) {
+            executeStatements(loopBody, formData);
+          }
+        } else if (cmd === 'if') {
+          const branches = [{ cond: evalCondition(parts[1], parts[2], parts[3], runtime.env), lines: [] }];
+          let depth = 1;
+          i++;
+          while (i < stmtLines.length && depth > 0) {
+            const lineTrim = stmtLines[i].trim();
+            const subParts = lineTrim.split('=').map(s => s.trim());
+            const subCmd = subParts[0];
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') {
+              depth++;
+              branches[branches.length - 1].lines.push(stmtLines[i]);
+            } else if (subCmd === 'end') {
+              depth--;
+              if (depth === 0) break;
+              branches[branches.length - 1].lines.push(stmtLines[i]);
+            } else if (depth === 1 && subCmd === 'elif') {
+              branches.push({ cond: evalCondition(subParts[1], subParts[2], subParts[3], runtime.env), lines: [] });
+            } else if (depth === 1 && subCmd === 'else') {
+              branches.push({ cond: true, lines: [] });
+            } else {
+              branches[branches.length - 1].lines.push(stmtLines[i]);
+            }
+            i++;
+          }
+          const matched = branches.find(b => b.cond);
+          if (matched) executeStatements(matched.lines, formData);
+        } else if (cmd === 'def') {
+          const fnName = parts[1];
+          const fnLines = [];
+          let depth = 1;
+          i++;
+          while (i < stmtLines.length && depth > 0) {
+            const subCmd = stmtLines[i].trim().split('=')[0].trim();
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') depth++;
+            else if (subCmd === 'end' && --depth === 0) break;
+            fnLines.push(stmtLines[i]);
+            i++;
+          }
+          if (fnName) runtime.funcs[fnName] = fnLines;
+        } else if (cmd === 'return') {
+          runtime.env._return = joinParts(parts, 1, runtime.env);
+          break;
+        } else if (cmd === 'show') {
+          renderPageByName(parts[1]);
+        } else if (cmd === 'get') {
           runtime.env[parts[1]] = formData[parts[2]] || '';
-        } else if (cmd === 'get_url') {
-          runtime.env[parts[1]] = runtime.currentUrl;
         } else if (cmd === 'send_text') {
           const msg = joinParts(parts, 1, runtime.env);
           const box = document.createElement('div');
@@ -1884,69 +1546,52 @@ end`;
           box.style.fontWeight = '600';
           box.textContent = msg;
           previewBody.appendChild(box);
-          logMsg(`[RESPON] ${msg}`, 'success');
+          logMsg(`[RESPONSE] ${msg}`, 'success');
         } else if (cmd === 'send_json') {
-          const out = JSON.stringify({ [parts[1] || 'status']: resolveValue(parts[2] || 'ok', runtime.env) });
-          logMsg(`[JSON] ${out}`, 'server');
+          logMsg(`[JSON] ${JSON.stringify({ [parts[1] || 'status']: resolveValue(parts[2] || 'ok', runtime.env) })}`, 'server');
+        } else if (cmd === 'redirect') {
+          const targetRoute = parts[1] || '/';
+          runtime.currentUrl = targetRoute;
+          routeBadge.textContent = `GET: ${targetRoute}`;
+          if (runtime.routes.GET[targetRoute]) executeStatements(runtime.routes.GET[targetRoute], formData);
+          logMsg(`[SERVER] Redirect to ${targetRoute}`, 'server');
         } else if (cmd === 'db_connect') {
           runtime.activeDb = parts[1] || 'jawa_db';
-          logMsg(`[DB] Terhubung ke database offline: ${runtime.activeDb}`, 'server');
+          logMsg(`[DB] Connected: ${runtime.activeDb}`, 'server');
         } else if (cmd === 'db_table') {
           const tbl = parts[1] || 'data';
           if (!localStorage.getItem(getDbKey(tbl))) writeTable(tbl, []);
-          logMsg(`[DB] Tabel siap: ${tbl}`, 'server');
-        } else if (cmd === 'db_insert') {
+          logMsg(`[DB] Table ready: ${tbl}`, 'server');
+        } else if (cmd === 'db_save') {
           const tbl = parts[1] || 'data';
           const val = resolveValue(parts[2], runtime.env);
           const rows = readTable(tbl);
           rows.push({ id: rows.length + 1, value: val, at: new Date().toISOString() });
           writeTable(tbl, rows);
-          logMsg(`[DB] Insert ke ${tbl}: ${val} (total ${rows.length} baris)`, 'server');
-        } else if (cmd === 'db_find') {
-          const targetVar = parts[1];
-          const tbl = parts[2] || 'data';
-          const rows = readTable(tbl);
-          runtime.env[targetVar] = rows;
-          logMsg(`[DB] Find dari ${tbl}: ${rows.length} baris ditemukan`, 'server');
+          logMsg(`[DB] Saved to ${tbl}: ${val} (total ${rows.length})`, 'server');
+        } else if (cmd === 'db_get') {
+          const rows = readTable(parts[2] || 'data');
+          runtime.env[parts[1]] = rows;
+          logMsg(`[DB] Loaded ${rows.length} rows from ${parts[2] || 'data'}`, 'server');
         } else if (cmd === 'db_update') {
           const tbl = parts[1] || 'data';
           const oldVal = String(resolveValue(parts[2], runtime.env));
           const newVal = resolveValue(parts[3], runtime.env);
-          const rows = readTable(tbl).map(r => (String(r.value) === oldVal ? { ...r, value: newVal } : r));
-          writeTable(tbl, rows);
-          logMsg(`[DB] Update di ${tbl}: ${oldVal} -> ${newVal}`, 'server');
+          writeTable(tbl, readTable(tbl).map(r => (String(r.value) === oldVal ? { ...r, value: newVal } : r)));
+          logMsg(`[DB] Updated ${tbl}: ${oldVal} -> ${newVal}`, 'server');
         } else if (cmd === 'db_delete') {
           const tbl = parts[1] || 'data';
           const targetVal = String(resolveValue(parts[2], runtime.env));
-          const rows = readTable(tbl).filter(r => String(r.value) !== targetVal);
-          writeTable(tbl, rows);
-          logMsg(`[DB] Delete dari ${tbl}: ${targetVal} (sisa ${rows.length} baris)`, 'server');
-        } else if (cmd === 'hash_pass') {
-          const rawPass = String(resolveValue(parts[2], runtime.env));
-          runtime.env[parts[1]] = btoa(unescape(encodeURIComponent(`jw_${rawPass}`)));
-        } else if (cmd === 'check_pass') {
-          const rawPass = String(resolveValue(parts[2], runtime.env));
-          const hashed = String(resolveValue(parts[3], runtime.env));
-          const check = btoa(unescape(encodeURIComponent(`jw_${rawPass}`)));
-          runtime.env[parts[1]] = check === hashed ? 'true' : 'false';
-        } else if (cmd === 'redirect') {
-          const targetRoute = parts[1] || '/';
-          runtime.currentUrl = targetRoute;
-          routeBadge.textContent = `GET: ${targetRoute}`;
-          if (runtime.routes.GET[targetRoute]) {
-            executeStatements(runtime.routes.GET[targetRoute], formData);
-          }
-          logMsg(`[SERVER] Redirect ke ${targetRoute}`, 'server');
-        } else if (cmd === 'session_set') {
-          localStorage.setItem(`jw_sess_${parts[1]}`, String(resolveValue(parts[2], runtime.env)));
-        } else if (cmd === 'session_get') {
-          runtime.env[parts[1]] = localStorage.getItem(`jw_sess_${parts[2]}`) || '';
-        } else if (cmd === 'session_del') {
-          localStorage.removeItem(`jw_sess_${parts[1]}`);
-        } else if (cmd === 'file_write') {
-          localStorage.setItem(`jw_file_${parts[1]}`, joinParts(parts, 2, runtime.env));
-        } else if (cmd === 'file_read') {
-          runtime.env[parts[1]] = localStorage.getItem(`jw_file_${parts[2]}`) || '';
+          const next = readTable(tbl).filter(r => String(r.value) !== targetVal);
+          writeTable(tbl, next);
+          logMsg(`[DB] Deleted ${targetVal} from ${tbl}`, 'server');
+        } else if (cmd === 'assert') {
+          const okAssert = evalCondition(parts[1], parts[2], parts[3], runtime.env);
+          logMsg(`[ASSERT] ${okAssert ? 'PASS' : 'FAIL'}: ${parts.slice(1).join(' = ')}`, okAssert ? 'success' : 'error');
+        } else if (cmd === 'test') {
+          logMsg(`[TEST] ${joinParts(parts, 1, runtime.env)}`, 'success');
+        } else if (cmd === 'log') {
+          logMsg(`[LOG] ${joinParts(parts, 1, runtime.env)}`, 'warn');
         }
       }
     }
@@ -1956,173 +1601,240 @@ end`;
       routeBadge.textContent = `POST: ${route}`;
       const handler = runtime.routes.POST[route];
       if (!handler) {
-        logMsg(`Error: route_post = ${route} tidak ditemukan di backend.`, 'error');
+        logMsg(`Error: route = POST = ${route} not found.`, 'error');
         return;
       }
-      logMsg(`[SERVER] Menerima POST ${route}`, 'server');
+      logMsg(`[SERVER] POST ${route}`, 'server');
       executeStatements(handler, formData);
     }
 
-    async function runJawaCode() {
+    async function runJawaCode(sourceOverride = null) {
       clearConsole();
       hideErrorBanner();
       runtime.env = {};
-      runtime.views = {};
-      runtime.routes = { GET: {}, POST: {}, PUT: {}, DEL: {} };
+      runtime.pages = {};
+      runtime.funcs = {};
+      runtime.routes = { GET: {}, POST: {}, PUT: {}, DELETE: {}, PATCH: {} };
       runtime.assets = {};
-      stashCurrent();
+      if (sourceOverride === null) stashCurrent();
 
-      // 0. Kumpulkan kode + proses import dari folder yang dibuka
+      const srcText = sourceOverride !== null ? sourceOverride : codeInput.value;
       const cur = state.cur;
       const label = cur ? (cur.untitled ? cur.name : cur.path) : 'app.jw';
       const base = cur && !cur.untitled ? dirOf(cur.path) : '';
       const out = { lines: [], origins: [], errors: [] };
       try {
-        await collect(codeInput.value, label, base, cur ? [cur] : [], out);
+        await collect(srcText, label, base, cur ? [cur] : [], out);
       } catch (e) {
-        out.errors.push(`Gagal membaca file import: ${e.message}`);
+        out.errors.push(`Failed reading import: ${e.message}`);
       }
 
-      // 1. Validasi Ketat
-      const errors = out.errors.concat(validateJawaCode(out.lines, out.origins));
+      const errors = out.errors.concat(validateSyntax(out.lines, out.origins));
       if (errors.length > 0) {
         errors.forEach(err => logMsg(err, 'error'));
-        showErrorBanner(errors);
-        statusLeft.textContent = `Gagal • Ditemukan ${errors.length} error`;
-        return;
+        if (sourceOverride === null) showErrorBanner(errors);
+        statusLeft.textContent = `Error • ${errors.length} issue(s) found`;
+        return { ok: false, errors, env: runtime.env };
       }
 
       const lines = out.lines;
-
-      // 2. Pisahkan Zona CORE, VIEW, dan BACKEND
-      const coreLines = [];
+      const mainLines = [];
       let port = '8080';
 
       for (let i = 0; i < lines.length; i++) {
         const trimmed = lines[i].trim();
-        if (!trimmed || trimmed.startsWith('//')) continue;
+        if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) continue;
         const parts = trimmed.split('=').map(s => s.trim());
         const cmd = parts[0];
 
-        if (cmd === 'view') {
-          const vName = parts[1] || 'utama';
-          const vLines = [];
+        if (cmd === 'page') {
+          const pName = parts[1] || 'home';
+          const pLines = [];
           let depth = 1;
           i++;
           while (i < lines.length && depth > 0) {
             const subCmd = lines[i].trim().split('=')[0].trim();
-            if (BLOCK_OPENERS.has(subCmd)) depth++;
-            else if (subCmd === 'end') {
-              depth--;
-              if (depth === 0) break;
-            }
-            vLines.push(lines[i]);
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') depth++;
+            else if (subCmd === 'end' && --depth === 0) break;
+            pLines.push(lines[i]);
             i++;
           }
-          runtime.views[vName] = vLines;
-        } else if (cmd === 'backend') {
+          runtime.pages[pName] = pLines;
+        } else if (cmd === 'server') {
           port = parts[1] || '8080';
-          const bLines = [];
+          const sLines = [];
           let depth = 1;
           i++;
           while (i < lines.length && depth > 0) {
             const subCmd = lines[i].trim().split('=')[0].trim();
-            if (BLOCK_OPENERS.has(subCmd)) depth++;
-            else if (subCmd === 'end') {
-              depth--;
-              if (depth === 0) break;
-            }
-            bLines.push(lines[i]);
+            if (BLOCK_OPENERS.has(subCmd) && subCmd !== 'elif' && subCmd !== 'else') depth++;
+            else if (subCmd === 'end' && --depth === 0) break;
+            sLines.push(lines[i]);
             i++;
           }
-          // Parse routes & backend init statements
-          const initBackend = [];
-          for (let j = 0; j < bLines.length; j++) {
-            const bt = bLines[j].trim();
-            if (!bt || bt.startsWith('//')) continue;
-            const bp = bt.split('=').map(s => s.trim());
-            const bCmd = bp[0];
-            if (bCmd === 'route_get' || bCmd === 'route_post' || bCmd === 'route_put' || bCmd === 'route_del') {
-              const method = bCmd.replace('route_', '').toUpperCase();
-              const rPath = bp[1] || '/';
+          const initServer = [];
+          for (let j = 0; j < sLines.length; j++) {
+            const st = sLines[j].trim();
+            if (!st || st.startsWith('#') || st.startsWith('//')) continue;
+            const sp = st.split('=').map(s => s.trim());
+            if (sp[0] === 'route') {
+              const method = (sp[1] || 'GET').toUpperCase();
+              const rPath = sp[2] || '/';
               const rLines = [];
               let rd = 1;
               j++;
-              while (j < bLines.length && rd > 0) {
-                const rc = bLines[j].trim().split('=')[0].trim();
-                if (BLOCK_OPENERS.has(rc)) rd++;
-                else if (rc === 'end') {
-                  rd--;
-                  if (rd === 0) break;
-                }
-                rLines.push(bLines[j]);
+              while (j < sLines.length && rd > 0) {
+                const rc = sLines[j].trim().split('=')[0].trim();
+                if (BLOCK_OPENERS.has(rc) && rc !== 'elif' && rc !== 'else') rd++;
+                else if (rc === 'end' && --rd === 0) break;
+                rLines.push(sLines[j]);
                 j++;
               }
+              if (!runtime.routes[method]) runtime.routes[method] = {};
               runtime.routes[method][rPath] = rLines;
             } else {
-              initBackend.push(bLines[j]);
+              initServer.push(sLines[j]);
             }
           }
-          logMsg(`[SERVER] Jawa Backend berjalan pada port ${port}`, 'server');
-          executeStatements(initBackend);
+          logMsg(`[SERVER] Running on port ${port}`, 'server');
+          executeStatements(initServer);
         } else {
-          coreLines.push(lines[i]);
+          mainLines.push(lines[i]);
         }
       }
 
-      // 3. Jalankan Zona CORE
-      executeStatements(coreLines);
+      executeStatements(mainLines);
 
-      // 4. Jalankan Route GET / jika ada, jika tidak render view pertama
       if (runtime.routes.GET['/']) {
         runtime.currentUrl = '/';
         routeBadge.textContent = 'GET: /';
         executeStatements(runtime.routes.GET['/']);
       } else {
-        const firstView = Object.keys(runtime.views)[0];
-        if (firstView) {
-          renderViewByName(firstView);
-        } else if (coreLines.length > 0) {
-          // Jika hanya menulis perintah core seperti print = hello world tanpa view, tampilkan juga di Live Preview
+        const firstPage = Object.keys(runtime.pages)[0];
+        if (firstPage) {
+          renderPageByName(firstPage);
+        } else if (mainLines.length > 0) {
           previewBody.innerHTML = '';
           const h1 = document.createElement('h1');
-          h1.textContent = joinParts(['print', ...coreLines.join(' ').split('=').slice(1)], 1, runtime.env);
+          h1.textContent = joinParts(['print', ...mainLines.join(' ').split('=').slice(1)], 1, runtime.env);
           previewBody.appendChild(h1);
         }
       }
 
-      statusLeft.textContent = `Sukses • Eksekusi selesai (port ${port})`;
+      statusLeft.textContent = `Ready • Executed (port ${port})`;
+      return { ok: true, errors: [], env: runtime.env };
     }
 
-    // =========================================================================
-    // EVENT HANDLERS TOPBAR, EXPLORER & MODAL
-    // =========================================================================
+    async function runPengetes() {
+      const savedCode = codeInput.value;
+      clearConsole();
+      hideErrorBanner();
+      logMsg('=== RUNNING TEST SUITE v2.0 (HTML FRONTEND + Python BACKEND = ONLY) ===', 'server');
+
+      let passed = 0;
+      let failed = 0;
+
+      const checkCase = async (title, sampleCode, assertFn) => {
+        try {
+          const res = await runJawaCode(sampleCode);
+          if (!res.ok) throw new Error(res.errors.join(' | '));
+          assertFn(res.env);
+          passed++;
+          logMsg(`[PASS] ${title}`, 'success');
+        } catch (err) {
+          failed++;
+          logMsg(`[FAIL] ${title} -> ${err.message}`, 'error');
+        }
+      };
+
+      await checkCase('Variables + Math + If', `
+        set = a = 10
+        set = b = 5
+        add = sum = a = b
+        if = sum = > = 12
+          set = status_ok = yes
+        else
+          set = status_ok = no
+        end
+      `, (env) => {
+        if (env.sum !== 15 || env.status_ok !== 'yes') throw new Error(`Got sum=${env.sum}, status_ok=${env.status_ok}`);
+      });
+
+      await checkCase('List + Append + Len + Join', `
+        list = fruits = apple = banana
+        append = fruits = mango
+        len = total = fruits
+        join = text_out = fruits = -
+      `, (env) => {
+        if (env.total !== 3 || env.text_out !== 'apple-banana-mango') {
+          throw new Error(`Got total=${env.total}, text_out=${env.text_out}`);
+        }
+      });
+
+      await checkCase('For Loop', `
+        set = count_sum = 0
+        for = i = 4
+          add = count_sum = count_sum = i
+        end
+      `, (env) => {
+        if (env.count_sum !== 6) throw new Error(`Expected 6, got ${env.count_sum}`);
+      });
+
+      await checkCase('HTML Page + Row + Div + Form', `
+        page = test_page
+          h1 = Test App
+          row
+            div
+              p = Left Box
+            end
+            div
+              form = /send
+                input = text = user = Name
+                button = Send
+              end
+            end
+          end
+        end
+      `, () => {
+        const h1 = previewBody.querySelector('h1');
+        const row = previewBody.querySelector('.jw-row');
+        const form = previewBody.querySelector('form.jw-form');
+        if (!h1 || !row || !form) throw new Error('HTML page render failed');
+      });
+
+      const badCheck = await runJawaCode('set = bad = "hello"');
+      if (!badCheck.ok) {
+        passed++;
+        logMsg('[PASS] Strict = Only Validator', 'success');
+      } else {
+        failed++;
+        logMsg('[FAIL] Strict = Only Validator -> Expected quotes to fail', 'error');
+      }
+
+      logMsg(`=== TEST SUMMARY: ${passed} PASSED, ${failed} FAILED ===`, failed ? 'error' : 'success');
+      statusLeft.textContent = `Tests: ${passed} Passed, ${failed} Failed`;
+
+      codeInput.value = savedCode;
+      syncEditorUI();
+      await runJawaCode();
+      setTimeout(() => {
+        logMsg(`[TEST SUMMARY] ${passed} Passed, ${failed} Failed`, failed ? 'error' : 'success');
+      }, 20);
+    }
+
     function setPreviewFullscreen(isFull) {
       if (!appShell || !btnToggleFullscreen) return;
       appShell.classList.toggle('preview-fullscreen', isFull);
-      btnToggleFullscreen.textContent = isFull ? '✕ Kembali ke Editor' : '⛶ Layar Penuh';
+      btnToggleFullscreen.textContent = isFull ? 'Kembali ke Editor' : 'Layar Penuh';
     }
 
-    btnToggleFullscreen.addEventListener('click', () => {
-      const currentlyFull = appShell.classList.contains('preview-fullscreen');
-      setPreviewFullscreen(!currentlyFull);
-    });
-
-    $id('btn-run').addEventListener('click', async () => {
-      await runJawaCode();
-      setPreviewFullscreen(true);
-    });
+    btnToggleFullscreen.addEventListener('click', () => setPreviewFullscreen(!appShell.classList.contains('preview-fullscreen')));
+    $id('btn-run').addEventListener('click', async () => { await runJawaCode(); setPreviewFullscreen(true); });
+    $id('btn-run-tests').addEventListener('click', runPengetes);
     $id('btn-clear-console').addEventListener('click', clearConsole);
-
-    $id('btn-kamus').addEventListener('click', () => {
-      kamusModal.classList.add('open');
-    });
-    $id('btn-close-kamus').addEventListener('click', () => {
-      kamusModal.classList.remove('open');
-    });
-    kamusModal.addEventListener('click', (e) => {
-      if (e.target === kamusModal) kamusModal.classList.remove('open');
-    });
+    $id('btn-kamus').addEventListener('click', () => kamusModal.classList.add('open'));
+    $id('btn-close-kamus').addEventListener('click', () => kamusModal.classList.remove('open'));
+    kamusModal.addEventListener('click', (e) => { if (e.target === kamusModal) kamusModal.classList.remove('open'); });
 
     filenameInput.addEventListener('input', () => {
       const v = filenameInput.value.trim() || 'app.jw';
@@ -2149,7 +1861,6 @@ end`;
     });
 
     $id('btn-save').addEventListener('click', saveCurrent);
-
     $id('ex-open').addEventListener('click', openFolder);
     $id('ex-newfile').addEventListener('click', newFile);
     $id('ex-newdir').addEventListener('click', newDir);
@@ -2163,7 +1874,6 @@ end`;
       }
     });
 
-    // Inisialisasi awal
     const firstTab = { name: 'app.jw', kind: 'file', path: 'app.jw', untitled: true, text: DEFAULT_CODE };
     state.tabs = [firstTab];
     state.cur = firstTab;
