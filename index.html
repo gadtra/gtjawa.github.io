@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JGV STUDIO (0.1) .jw — JAWA GOOD VERSION IDE</title>
+  <title>JAWA STUDIO — JGV V1-1 .jw</title>
   <style>
     :root {
       --bg-app: #1e1e1e;
@@ -37,6 +37,10 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: 8px 14px; background: var(--bg-header);
       border-bottom: 1px solid var(--border); flex-wrap: wrap; min-height: 52px; z-index: 20;
+    }
+    .jawa-brand-logo {
+      width: 32px; height: 32px; border-radius: 8px; object-fit: contain; background: #161e28;
+      border: 1.5px solid #d4af37; box-shadow: 0 2px 6px rgba(0,0,0,0.35); flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #f3f3f3; }
     .brand .ver {
@@ -80,8 +84,7 @@
       color: #b8c0cc; background: #1e1e1e; border: 1px solid #3e3e42; padding: 2px 7px; border-radius: 4px;
     }
 
-    .ex-actions { display: flex; gap: 4px; }
-    .ex-btn { background: #333337; border: 1px solid #4c4c52; color: #eee; border-radius: 5px; padding: 2px 7px; font-size: 12px; cursor: pointer; }
+        .ex-btn { background: #333337; border: 1px solid #4c4c52; color: #eee; border-radius: 5px; padding: 2px 7px; font-size: 12px; cursor: pointer; }
     .ex-root { padding: 6px 12px; font-size: 12px; font-weight: 700; color: #cfd3da; border-bottom: 1px solid #2d2d30; }
     .ex-tree { flex: 1; overflow: auto; padding: 4px 0; font-size: 13px; }
     .ex-row { padding: 3px 8px; cursor: pointer; white-space: nowrap; color: #cfd3da; }
@@ -181,7 +184,7 @@
       height: 24px; background: #007acc; color: #fff; font-size: 11.5px; padding: 0 12px;
       display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
-
+  
     @keyframes jgvFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -197,22 +200,52 @@
     .jw-anim-float { animation: jgvFloat 2.6s ease-in-out infinite; }
     .jw-anim-pulse { animation: jgvPulseGlow 2.4s ease-in-out infinite; }
     .jw-anim-slide { animation: jgvSlideIn 0.45s ease-out both; }
+
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <span>JGV STUDIO</span>
-        <span class="ver">v0.1</span>
+      <div class="brand" style="gap:10px;align-items:center;">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Keris Nusantara">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b1f27" stroke="#c9a227" stroke-width="2" />
+          <!-- Bilah Keris Berkelok (Luk) Biru-Perak dengan Garis Emas -->
+          <path d="M35 8 L39 16 C34 20, 41 24, 34 29 C28 33, 36 37, 29 42 L26 44 L23 41 C28 36, 22 32, 28 27 C34 23, 28 19, 32 14 Z" fill="url(#bladeGrad)" stroke="#e6c453" stroke-width="1.3" stroke-linejoin="round" />
+          <!-- Pamor / Garis Tengah Emas -->
+          <path d="M34 11 C31 18, 36 22, 31 28 C27 33, 32 36, 27 42" stroke="#f2d675" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
+          <!-- Ganja (Penampang Cokelat-Emas) -->
+          <path d="M16 42 L39 39 L40 43 L18 47 Z" fill="url(#ganjaGrad)" stroke="#f0cf65" stroke-width="1.1" stroke-linejoin="round" />
+          <!-- Hulu / Pegangan Keris Cokelat-Emas -->
+          <path d="M24 45 L30 44 L26 56 C23 57, 19 55, 19 52 L22 46 Z" fill="#6b3e1b" stroke="#e6c453" stroke-width="1.2" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="bladeGrad" x1="23" y1="8" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c9e4ff" />
+              <stop offset="50%" stop-color="#5b8ec9" />
+              <stop offset="100%" stop-color="#2c4a75" />
+            </linearGradient>
+            <linearGradient id="ganjaGrad" x1="16" y1="39" x2="40" y2="47" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c471b" />
+              <stop offset="50%" stop-color="#c9972c" />
+              <stop offset="100%" stop-color="#5e3413" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span style="display:inline-flex;align-items:baseline;gap:6px;font-family:var(--font-mono);font-size:15px;font-weight:800;letter-spacing:0.6px;color:#f4d06f;">JAWA STUDIO</span>
+        <span class="ver">JGV V1-1</span>
         <span class="ext">.jw</span>
       </div>
       <div class="toolbar-actions">
         <button class="btn btn-explorer" type="button" id="btn-explorer">Folder</button>
         <input class="filename-input" type="text" id="filename-input" value="app.jw" />
         <input type="file" id="file-open-input" accept=".jw,.txt" style="display:none" />
+        <input type="file" id="img-open-input" webkitdirectory directory multiple style="display:none" />
+        <input type="file" id="img-file-input" accept="image/*" multiple style="display:none" />
+        <button class="btn" type="button" id="btn-import-img" title="Pilih folder gambar untuk bground">📁 Folder Gambar</button>
+        <button class="btn" type="button" id="btn-import-file" title="Upload file gambar langsung (.png/.jpg)">🖼 File Gambar</button>
         <button class="btn" type="button" id="btn-open">Buka .jw</button>
         <button class="btn btn-primary" type="button" id="btn-save">Simpan .jw</button>
+        <button class="btn" type="button" id="btn-copy-logo" title="Salin kode logo &amp; tulisan JAWA STUDIO">📋 Salin Logo</button>
+        <button class="btn" type="button" id="btn-copy-studio" title="Salin seluruh kode Jawa Studio (.jw)">📄 Salin Kode .jw</button>
         <button class="btn btn-run" type="button" id="btn-run">▶ Jalankan</button>
       </div>
     </header>
@@ -221,18 +254,15 @@
       <section class="panel explorer" id="explorer">
         <div class="panel-header">
           <span>Explorer</span>
-          <span class="ex-actions">
-            <button class="ex-btn" type="button" id="ex-open" title="Buka Folder">📂</button>
-            <button class="ex-btn" type="button" id="ex-newfile" title="File Baru">＋</button>
-          </span>
+
         </div>
         <div class="ex-root" id="ex-root">—</div>
-        <div class="ex-tree" id="tree"><div class="ex-empty">Klik 📂 untuk membuka folder proyek.</div></div>
+        <div class="ex-tree" id="tree"><div class="ex-empty">Klik 📁 Folder Gambar untuk memilih folder dan melihat isinya.</div></div>
       </section>
 
       <section class="panel">
         <div class="panel-header">
-          <span>Editor JGV (0.1)</span>
+          <span>Editor Jawa Studio (JGV V1-1)</span>
           <span class="badge" id="editor-file-badge">app.jw</span>
         </div>
         <div class="tabs" id="tabs"></div>
@@ -259,7 +289,7 @@
 
         <div class="console-pane">
           <div class="panel-header">
-            <span>Console / C# Types & IR Output</span>
+            <span>Console / C# Types &amp; IR Output</span>
             <button class="btn" type="button" id="btn-clear-console" style="padding:3px 8px;font-size:11px;">Clear</button>
           </div>
           <div class="console-body" id="console-body"></div>
@@ -268,7 +298,7 @@
     </main>
 
     <footer class="statusbar">
-      <span id="status-left">Siap • JGV (0.1) — Sintaks = murni (HTML + Python + C# features)</span>
+      <span id="status-left">Siap • Jawa Studio (JGV V1-1) — Sintaks = murni (HTML + Python + C# features)</span>
       <span id="status-right">Baris: 1 | Kolom: 1</span>
     </footer>
 
@@ -282,14 +312,14 @@
   </div>
 
   <script>
-    const DEFAULT_CODE = `// JGV (0.1) = ANIMASI JAWA (GERAK = DENYUT = & MUNCUL HALUS)
-var_str = judul_animasi = Animasi JGV Jawa
-var_str = status_gerak = aktif
-var_int = kecepatan_ms = 2400
-var_bool = animasi_nyala = true
-print = Menjalankan view animasi JGV di Live Preview
+    const DEFAULT_CODE = `// JAWA STUDIO (JGV V1-1) = LOGO INSTAGRAM DENGAN BAHASA PEMROGRAMAN JAWA
+var_str = jeneng_ikon = Kamera Instagram JGV
+var_str = gaya_tampilan = Gradasi IG + Bingkai Kamera
+var_int = ukuran_logo = 150
+var_bool = logo_aktif = true
+print = Nampilake logo Instagram ing Live Preview JGV
 
-view = animasi_jawa_ui
+view = logo_instagram_ui
   gradient = #171a21 = #1b2838
   text_color = #f2f3f5
 
@@ -297,21 +327,20 @@ view = animasi_jawa_ui
     gradient = #1b2838 = #2a475e
     radius = 12
     pad = 16
-    anim = float
-    title = JGV Animasi Jawa
-    text = Kotak = teks = dan tombol bisa bergerak halus langsung dari kode .jw
+    align = center
+    title = Logo Instagram JGV
+    text = Digambar nganggo sintaks = tanpa tanda petik lan tanpa koma ing teks
   end
 
   row
     box
       bg_color = #1e1f22
       radius = 10
-      pad = 12
-      anim = slide
-      subtitle = Mode Gerak
-      button = Gerak Naik-Turun
-      button = Denyut Cahaya
-      button = Muncul Halus
+      pad = 14
+      subtitle = Pratinjau Ikon
+      icon = ig_camera
+      anim = float
+      bold = Instagram Style Badge
     end
 
     col
@@ -319,18 +348,19 @@ view = animasi_jawa_ui
         gradient = #1b2838 = #00adee
         radius = 10
         pad = 14
-        anim = pulse
-        subtitle = Panggung Animasi
-        text = Pilih gaya animasi di samping atau kirim pesan animasi di bawah
-        bold = Raka: Gerakannya halus dan tetap pakai sintaks = tanpa tanda petik
-        bold = Dina: Gradasi biru tua ke birunya cocok banget buat UI animasi
+        subtitle = Detail Kode Jawa
+        text = Blok view = logo_instagram_ui nggambar bingkai kamera lan lensa
+        text = Gunakake tombol ing ngisor kanggo nyoba gaya animasi logone
+        button = Gerak Naik-Turun
+        button = Denyut Cahaya
+        button = Muncul Halus
       end
 
-      form = /kirim_animasi
-        input_text = pengirim = Nama kamu
-        input_text = isi_pesan = Tulis teks animasi...
+      form = /simpan_logo
+        input_text = label_logo = Jeneng label logo...
+        input_text = catatan = Catetan desain logo...
         gradient = #1b2838 = #00adee
-        button = Mainkan Animasi Pesan
+        button = Simpen Catetan Logo
       end
     end
   end
@@ -338,14 +368,14 @@ end
 
 backend = 8080
   route_get = /
-    render = animasi_jawa_ui
+    render = logo_instagram_ui
   end
 
-  route_post = /kirim_animasi
-    get_form = pengirim = pengirim
-    get_form = isi_pesan = isi_pesan
-    send_text = Animasi pesan dimainkan
-    print = Pesan animasi diterima di backend
+  route_post = /simpan_logo
+    get_form = label_logo = label_logo
+    get_form = catatan = catatan
+    send_text = Catetan logo Instagram kasimpen
+    print = Data form logo ditampa ing backend
   end
 end`;
 
@@ -369,10 +399,10 @@ end`;
     const CTRL_WORDS = new Set(['view', 'backend', 'end', 'if', 'else_if', 'else', 'repeat', 'while', 'func', 'form', 'box', 'row', 'col', 'route_get', 'route_post', 'route_put', 'route_del']);
     const TYPE_WORDS = new Set(['var_int', 'var_float', 'var_str', 'var_bool']);
     const CORE_WORDS = new Set(['import', 'print', 'var', 'const', 'ask', 'add', 'sub', 'mul', 'div', 'random', 'round', 'list', 'list_add', 'list_remove', 'list_get', 'length', 'upper', 'lower', 'join', 'now', 'equals', 'greater_than', 'less_than']);
-    const VIEW_WORDS = new Set(['title', 'subtitle', 'text', 'bold', 'italic', 'line', 'space', 'image', 'video', 'link', 'form', 'input_text', 'input_pass', 'input_num', 'checkbox', 'select', 'button', 'text_color', 'bg_color', 'gradient', 'font_size', 'radius', 'pad', 'anim', 'calor', 'color']);
+    const VIEW_WORDS = new Set(['title', 'subtitle', 'text', 'bold', 'italic', 'line', 'space', 'image', 'video', 'link', 'form', 'input_text', 'input_pass', 'input_num', 'checkbox', 'select', 'button', 'text_color', 'bg_color', 'bground', 'bg_calor', 'gradient', 'font_size', 'radius', 'pad', 'anim', 'calor', 'color', 'shape', 'icon', 'border_color', 'border_width', 'size', 'align']);
     const BACKEND_WORDS = new Set(['route_get', 'route_post', 'route_put', 'route_del', 'render', 'send_text', 'send_json', 'redirect', 'get_form', 'get_url', 'db_connect', 'db_table', 'db_insert', 'db_find', 'db_update', 'db_delete', 'session_set', 'session_get', 'session_del']);
 
-    const escapeHtml = (s) => String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
     function highlightCode(text) {
       return text.split('\n').map((line) => {
@@ -444,7 +474,7 @@ end`;
       return errors;
     }
 
-    const runtime = { env: {}, types: {}, views: {}, routes: { GET: {}, POST: {} }, currentUrl: '/' };
+    const runtime = { env: {}, types: {}, views: {}, routes: { GET: {}, POST: {} }, assets: {}, currentUrl: '/' };
 
     function parseIR(lines) {
       const ir = { port: '8080', core: [], views: {}, routes: { GET: {}, POST: {} } };
@@ -497,7 +527,15 @@ end`;
         if (!t || t.startsWith('//')) return;
         const p = t.split('=').map(s => s.trim());
         const cmd = p[0];
-        if (cmd === 'print') logMsg(joinParts(p, 1, runtime.env), 'print');
+        if (cmd === 'import') {
+          const assetName = p[1] || '';
+          const assetSrc = p[2] || runtime.assets[assetName] || assetName;
+          if (assetName) {
+            runtime.assets[assetName] = assetSrc;
+            runtime.env[assetName] = assetSrc;
+            logMsg(`[IMPORT] ${assetName} -> ${assetSrc.slice(0, 60)}`, 'server');
+          }
+        } else if (cmd === 'print') logMsg(joinParts(p, 1, runtime.env), 'print');
         else if (cmd === 'var' || cmd === 'const') { runtime.env[p[1]] = resolveValue(p[2], runtime.env); runtime.types[p[1]] = 'any'; }
         else if (cmd === 'var_int') { runtime.env[p[1]] = parseInt(resolveValue(p[2], runtime.env), 10) || 0; runtime.types[p[1]] = 'int'; }
         else if (cmd === 'var_float') { runtime.env[p[1]] = parseFloat(resolveValue(p[2], runtime.env)) || 0; runtime.types[p[1]] = 'float'; }
@@ -516,23 +554,62 @@ end`;
       });
     }
 
+
+    function resolveBgCss(val) {
+      const s = String(val || '').trim();
+      if (!s) return null;
+      const mapped = runtime.assets[s] || (Object.prototype.hasOwnProperty.call(runtime.env, s) ? runtime.env[s] : s);
+      const isImg = /^data:image\//i.test(mapped) || /^https?:\/\//i.test(mapped) || /^(\.\/|\/)?[^\s]+\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(mapped) || /\.(png|jpe?g|gif|webp|svg)$/i.test(s);
+      if (isImg) {
+        const safeUrl = String(mapped).replace(/"/g, '%22');
+        return { type: 'image', css: `url("${safeUrl}") center / cover no-repeat` };
+      }
+      return { type: 'color', css: mapped };
+    }
+
     function renderView(name) {
       const lines = runtime.views[name];
       if (!lines) return logMsg(`View "${name}" tidak ditemukan.`, 'error');
       previewBody.innerHTML = '';
       const stack = [previewBody];
-      let style = { color: '', bg: '', grad: '', radius: '', pad: '', fontSize: '', anim: '' };
+      let style = { color: '', bg: '', grad: '', radius: '', pad: '', fontSize: '', anim: '', borderColor: '', borderWidth: '', size: '', align: '' };
       let activeChannelHeading = null;
       let activeChannelStatus = null;
       let activeChatBox = null;
 
       const applyStyle = (el, isBtn = false) => {
         if (style.color) el.style.color = style.color;
-        if (style.grad) el.style.background = style.grad;
-        else if (style.bg) el.style.background = style.bg;
+        if (style.grad) {
+          el.style.backgroundImage = 'none';
+          el.style.background = style.grad;
+        } else if (style.bg) {
+          const binfo = resolveBgCss(style.bg);
+          if (binfo && binfo.type === 'image') {
+            const rawSrc = String(runtime.assets[style.bg] || runtime.env[style.bg] || style.bg).replace(/"/g, '%22');
+            el.style.backgroundColor = 'transparent';
+            el.style.backgroundImage = `url("${rawSrc}")`;
+            el.style.backgroundSize = 'cover';
+            el.style.backgroundPosition = 'center';
+            el.style.backgroundRepeat = 'no-repeat';
+          } else if (binfo) {
+            el.style.backgroundImage = 'none';
+            el.style.background = binfo.css;
+          }
+        }
         if (style.radius) el.style.borderRadius = style.radius.endsWith('px') ? style.radius : `${style.radius}px`;
         if (style.pad) el.style.padding = style.pad.endsWith('px') ? style.pad : `${style.pad}px`;
         if (style.fontSize) el.style.fontSize = style.fontSize.endsWith('px') ? style.fontSize : `${style.fontSize}px`;
+        if (style.borderColor || style.borderWidth) {
+          const bw = style.borderWidth ? (style.borderWidth.endsWith('px') ? style.borderWidth : `${style.borderWidth}px`) : '4px';
+          const bc = style.borderColor || '#ffffff';
+          el.style.border = `${bw} solid ${bc}`;
+        }
+        if (style.size) {
+          const sz = style.size.endsWith('px') ? style.size : `${style.size}px`;
+          el.style.width = sz;
+          el.style.height = sz;
+        }
+        if (style.align) el.style.textAlign = style.align;
         if (style.anim === 'float') el.classList.add('jw-anim-float');
         else if (style.anim === 'pulse') el.classList.add('jw-anim-pulse');
         else if (style.anim === 'slide') el.classList.add('jw-anim-slide');
@@ -548,7 +625,25 @@ end`;
 
         if (cmd === 'end') { if (stack.length > 1) stack.pop(); style.grad = ''; style.bg = ''; return; }
         if (cmd === 'text_color') { style.color = p[1] || ''; return; }
-        if (cmd === 'bg_color') { style.bg = p[1] || ''; style.grad = ''; return; }
+        if (cmd === 'bg_color' || cmd === 'bground') {
+          style.bg = p[1] || '';
+          style.grad = '';
+          if (parent === previewBody && style.bg) {
+            const binfo = resolveBgCss(style.bg);
+            if (binfo && binfo.type === 'image') {
+              const rawUrl = String(runtime.assets[style.bg] || runtime.env[style.bg] || style.bg).replace(/"/g, '%22');
+              previewBody.style.backgroundColor = 'transparent';
+              previewBody.style.backgroundImage = `url("${rawUrl}")`;
+              previewBody.style.backgroundSize = 'cover';
+              previewBody.style.backgroundPosition = 'center';
+              previewBody.style.backgroundRepeat = 'no-repeat';
+            } else if (binfo) {
+              previewBody.style.backgroundImage = 'none';
+              previewBody.style.background = binfo.css;
+            }
+          }
+          return;
+        }
         if (cmd === 'gradient') {
           const c1 = p[1] || '#171a21';
           const c2 = p[2] || '#00adee';
@@ -561,7 +656,7 @@ end`;
         if (cmd === 'pad') { style.pad = p[1] || ''; return; }
         if (cmd === 'font_size') { style.fontSize = p[1] || ''; return; }
         if (cmd === 'anim') { style.anim = (p[1] || '').trim().toLowerCase(); return; }
-        if (cmd === 'calor' || cmd === 'color') {
+        if (cmd === 'calor' || cmd === 'bg_calor' || cmd === 'color') {
           const vals = t.slice(t.indexOf('=') + 1).split(',').map(s => s.trim()).filter(Boolean);
           if (vals.length >= 2) {
             style.grad = `linear-gradient(135deg, ${vals[0]}, ${vals[1]})`;
@@ -571,6 +666,88 @@ end`;
             style.grad = '';
           }
           logMsg(`[CALOR] ${vals.join(' , ')}`, 'server');
+          return;
+        }
+        if (cmd === 'border_color') { style.borderColor = p[1] || '#ffffff'; return; }
+        if (cmd === 'border_width') { style.borderWidth = p[1] || '4'; return; }
+        if (cmd === 'size') { style.size = p[1] || ''; return; }
+        if (cmd === 'align') { style.align = p[1] || 'center'; return; }
+        if (cmd === 'shape') {
+          const kind = (p[1] || 'circle').trim().toLowerCase();
+          const el = document.createElement('div');
+          el.style.display = 'flex';
+          el.style.alignItems = 'center';
+          el.style.justifyContent = 'center';
+          el.style.margin = '10px auto';
+          if (kind === 'circle') {
+            el.style.borderRadius = '50%';
+          } else if (kind === 'ring') {
+            el.style.borderRadius = '50%';
+            el.style.background = 'transparent';
+          } else if (kind === 'dot') {
+            el.style.borderRadius = '50%';
+          } else {
+            el.style.borderRadius = style.radius ? (style.radius.endsWith('px') ? style.radius : `${style.radius}px`) : '24px';
+          }
+          applyStyle(el);
+          style.grad = ''; style.bg = ''; style.radius = ''; style.pad = ''; style.borderColor = ''; style.borderWidth = ''; style.size = ''; style.anim = '';
+          parent.appendChild(el);
+          stack.push(el);
+          return;
+        }
+        if (cmd === 'icon') {
+          const ic = (p[1] || 'ig_camera').trim().toLowerCase();
+          const wrap = document.createElement('div');
+          wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:12px auto;';
+          if (ic === 'jawa_logo' || ic === 'jawa_keris') {
+            const jCard = document.createElement('div');
+            jCard.style.cssText = 'display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:16px;background:#1b1f27;border:2px solid #c9a227;box-shadow:0 10px 24px rgba(0,0,0,0.4);';
+            jCard.innerHTML = `<svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Keris Nusantara">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b1f27" stroke="#c9a227" stroke-width="2" />
+          <!-- Bilah Keris Berkelok (Luk) Biru-Perak dengan Garis Emas -->
+          <path d="M35 8 L39 16 C34 20, 41 24, 34 29 C28 33, 36 37, 29 42 L26 44 L23 41 C28 36, 22 32, 28 27 C34 23, 28 19, 32 14 Z" fill="url(#bladeGrad)" stroke="#e6c453" stroke-width="1.3" stroke-linejoin="round" />
+          <!-- Pamor / Garis Tengah Emas -->
+          <path d="M34 11 C31 18, 36 22, 31 28 C27 33, 32 36, 27 42" stroke="#f2d675" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />
+          <!-- Ganja (Penampang Cokelat-Emas) -->
+          <path d="M16 42 L39 39 L40 43 L18 47 Z" fill="url(#ganjaGrad)" stroke="#f0cf65" stroke-width="1.1" stroke-linejoin="round" />
+          <!-- Hulu / Pegangan Keris Cokelat-Emas -->
+          <path d="M24 45 L30 44 L26 56 C23 57, 19 55, 19 52 L22 46 Z" fill="#6b3e1b" stroke="#e6c453" stroke-width="1.2" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="bladeGrad" x1="23" y1="8" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c9e4ff" />
+              <stop offset="50%" stop-color="#5b8ec9" />
+              <stop offset="100%" stop-color="#2c4a75" />
+            </linearGradient>
+            <linearGradient id="ganjaGrad" x1="16" y1="39" x2="40" y2="47" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c471b" />
+              <stop offset="50%" stop-color="#c9972c" />
+              <stop offset="100%" stop-color="#5e3413" />
+            </linearGradient>
+          </defs>
+        </svg><span style="font-family:var(--font-mono);font-size:14px;font-weight:800;letter-spacing:1.2px;color:#f4d06f;">JAWA STUDIO</span>`;
+            if (style.anim === 'float') jCard.classList.add('jw-anim-float');
+            else if (style.anim === 'pulse') jCard.classList.add('jw-anim-pulse');
+            else if (style.anim === 'slide') jCard.classList.add('jw-anim-slide');
+            wrap.appendChild(jCard);
+          } else if (ic === 'ig_camera') {
+            const outer = document.createElement('div');
+            outer.style.cssText = 'width:150px;height:150px;border-radius:38px;background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 12px 28px rgba(0,0,0,0.35);';
+            const innerFrame = document.createElement('div');
+            innerFrame.style.cssText = 'width:106px;height:106px;border-radius:28px;border:8px solid #ffffff;display:flex;align-items:center;justify-content:center;position:relative;';
+            const lens = document.createElement('div');
+            lens.style.cssText = 'width:48px;height:48px;border-radius:50%;border:8px solid #ffffff;';
+            const flashDot = document.createElement('div');
+            flashDot.style.cssText = 'width:13px;height:13px;border-radius:50%;background:#ffffff;position:absolute;top:14px;right:14px;';
+            innerFrame.appendChild(lens);
+            outer.appendChild(innerFrame);
+            outer.appendChild(flashDot);
+            if (style.anim === 'float') outer.classList.add('jw-anim-float');
+            else if (style.anim === 'pulse') outer.classList.add('jw-anim-pulse');
+            else if (style.anim === 'slide') outer.classList.add('jw-anim-slide');
+            wrap.appendChild(outer);
+          }
+          style.anim = '';
+          parent.appendChild(wrap);
           return;
         }
 
@@ -620,6 +797,8 @@ end`;
           const el = document.createElement('p'); el.innerHTML = `<strong>${escapeHtml(joinParts(p, 1, runtime.env))}</strong>`; parent.appendChild(el);
         } else if (cmd === 'input_text') {
           const inp = document.createElement('input'); inp.className = 'jw-input'; inp.name = p[1] || 'field'; inp.placeholder = p.slice(2).join(' '); parent.appendChild(inp);
+        } else if (cmd === 'print') {
+          logMsg(joinParts(p, 1, runtime.env), 'print');
         } else if (cmd === 'button') {
           const btn = document.createElement('button'); btn.className = 'jw-btn';
           btn.type = parent.tagName === 'FORM' ? 'submit' : 'button';
@@ -651,7 +830,8 @@ end`;
     function runJawaCode() {
       consoleBody.innerHTML = '';
       errorAlertBanner.classList.remove('show');
-      runtime.env = {}; runtime.types = {};
+      const savedAssets = { ...runtime.assets };
+      runtime.env = { ...savedAssets }; runtime.types = {}; runtime.assets = savedAssets;
       const lines = codeInput.value.split('\n');
       const errors = validateJawaCode(lines);
       if (errors.length) {
@@ -665,10 +845,72 @@ end`;
       runtime.views = ir.views; runtime.routes = ir.routes;
       executeStatements(ir.core);
       const typedSummary = Object.entries(runtime.types).map(([k, v]) => `${k}:${v}`).join(', ');
-      logMsg(`[JGV 0.1 IR] port=${ir.port} | views=${Object.keys(ir.views).join(', ') || '-'} | types={ ${typedSummary || '-'} }`, 'server');
+      logMsg(`[JAWA STUDIO JGV V1-1 IR] port=${ir.port} | views=${Object.keys(ir.views).join(', ') || '-'} | types={ ${typedSummary || '-'} }`, 'server');
       if (runtime.routes.GET['/']) { routeBadge.textContent = 'GET: /'; executeStatements(runtime.routes.GET['/']); }
       else if (Object.keys(ir.views)[0]) renderView(Object.keys(ir.views)[0]);
-      statusLeft.textContent = `Sukses • JGV (0.1) berjalan (port ${ir.port})`;
+      statusLeft.textContent = `Sukses • Jawa Studio (JGV V1-1) berjalan (port ${ir.port})`;
+    }
+
+    function openImageFiles(files, isFolder = true) {
+      if (!files || !files.length) return;
+      const allFiles = Array.from(files);
+      const rel0 = (allFiles[0].webkitRelativePath || allFiles[0].name).split('/');
+      const folderName = isFolder && rel0.length > 1 ? rel0[0] : 'Upload Gambar';
+      const exRoot = $id('ex-root');
+      const exTree = $id('tree');
+      if (exRoot) exRoot.textContent = isFolder ? `📁 ${folderName}` : '🖼 File Gambar';
+      if (exTree) {
+        exTree.innerHTML = '';
+        allFiles.forEach((f) => {
+          const row = document.createElement('div');
+          row.className = 'ex-row';
+          const rel = f.webkitRelativePath || f.name;
+          const isImg = /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(f.name) || (f.type && f.type.startsWith('image/'));
+          row.textContent = `${isImg ? '🖼' : '📄'} ${rel}`;
+          row.title = `Pakai di .jw: import = ${f.name} lalu bground = ${f.name}`;
+          row.addEventListener('click', () => {
+            document.querySelectorAll('#tree .ex-row').forEach(r => r.classList.remove('sel'));
+            row.classList.add('sel');
+            logMsg(`[EXPLORER] ${rel} (nama file: ${f.name})`, 'server');
+          });
+          exTree.appendChild(row);
+        });
+      }
+
+      const imgFiles = allFiles.filter(f => /\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(f.name) || (f.type && f.type.startsWith('image/')));
+      if (!imgFiles.length) {
+        logMsg(`[UPLOAD] "${folderName}" dimuat (${allFiles.length} file, tidak ada file gambar).`, 'warn');
+        return;
+      }
+
+      let loaded = 0;
+      imgFiles.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const rel = file.webkitRelativePath || file.name;
+          runtime.assets[file.name] = dataUrl;
+          runtime.env[file.name] = dataUrl;
+          runtime.assets[rel] = dataUrl;
+          runtime.env[rel] = dataUrl;
+          loaded++;
+          if (loaded === imgFiles.length) {
+            const firstName = imgFiles[0].name;
+            // Jika kode editor belum memakai nama file gambar yang baru diupload,
+            // beri tahu cara pakainya di Console & tambahkan otomatis bila ada `bground = name.png` / `bground = gambar.png`
+            if (codeInput && /bground\s*=\s*(name\.png|gambar\.png)/i.test(codeInput.value)) {
+              codeInput.value = codeInput.value.replace(/bground\s*=\s*(name\.png|gambar\.png)/gi, `bground = ${firstName}`);
+              if (!/import\s*=/.test(codeInput.value)) {
+                codeInput.value = `import = ${firstName}\n` + codeInput.value;
+              }
+              syncEditorUI();
+            }
+            logMsg(`[GAMBAR SIAP] "${firstName}" (${imgFiles.length} file). Pakai di kode: import = ${firstName} lalu bground = ${firstName}`, 'success');
+            runJawaCode();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     function saveJwFile() {
@@ -713,6 +955,82 @@ end`;
     $id('btn-open').addEventListener('click', () => $id('file-open-input').click());
     $id('file-open-input').addEventListener('change', (e) => openJwFile(e.target.files?.[0]));
     $id('btn-run').addEventListener('click', runJawaCode);
+    $id('btn-import-img').addEventListener('click', () => $id('img-open-input').click());
+    $id('img-open-input').addEventListener('change', (e) => openImageFiles(e.target.files, true));
+    $id('btn-import-file').addEventListener('click', () => $id('img-file-input').click());
+    $id('img-file-input').addEventListener('change', (e) => openImageFiles(e.target.files, false));
+
+
+    const JAWA_LOGO_SNIPPET = '<!-- Logo Keris & Tulisan JAWA STUDIO -->\n<div class="jawa-studio-brand" style="display:inline-flex;align-items:center;gap:10px;">\n  <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Keris Nusantara">\n          <rect x="2" y="2" width="60" height="60" rx="14" fill="#1b1f27" stroke="#c9a227" stroke-width="2" />\n          <!-- Bilah Keris Berkelok (Luk) Biru-Perak dengan Garis Emas -->\n          <path d="M35 8 L39 16 C34 20, 41 24, 34 29 C28 33, 36 37, 29 42 L26 44 L23 41 C28 36, 22 32, 28 27 C34 23, 28 19, 32 14 Z" fill="url(#bladeGrad)" stroke="#e6c453" stroke-width="1.3" stroke-linejoin="round" />\n          <!-- Pamor / Garis Tengah Emas -->\n          <path d="M34 11 C31 18, 36 22, 31 28 C27 33, 32 36, 27 42" stroke="#f2d675" stroke-width="1.2" stroke-linecap="round" opacity="0.9" />\n          <!-- Ganja (Penampang Cokelat-Emas) -->\n          <path d="M16 42 L39 39 L40 43 L18 47 Z" fill="url(#ganjaGrad)" stroke="#f0cf65" stroke-width="1.1" stroke-linejoin="round" />\n          <!-- Hulu / Pegangan Keris Cokelat-Emas -->\n          <path d="M24 45 L30 44 L26 56 C23 57, 19 55, 19 52 L22 46 Z" fill="#6b3e1b" stroke="#e6c453" stroke-width="1.2" stroke-linejoin="round" />\n          <defs>\n            <linearGradient id="bladeGrad" x1="23" y1="8" x2="40" y2="44" gradientUnits="userSpaceOnUse">\n              <stop offset="0%" stop-color="#c9e4ff" />\n              <stop offset="50%" stop-color="#5b8ec9" />\n              <stop offset="100%" stop-color="#2c4a75" />\n            </linearGradient>\n            <linearGradient id="ganjaGrad" x1="16" y1="39" x2="40" y2="47" gradientUnits="userSpaceOnUse">\n              <stop offset="0%" stop-color="#7c471b" />\n              <stop offset="50%" stop-color="#c9972c" />\n              <stop offset="100%" stop-color="#5e3413" />\n            </linearGradient>\n          </defs>\n        </svg>\n  <span style="font-family:monospace;font-size:16px;font-weight:800;letter-spacing:0.8px;color:#f4d06f;">JAWA STUDIO</span>\n</div>';
+    function copyJawaLogoSnippet() {
+      const done = () => {
+        if (typeof logMsg === 'function') logMsg('[SALIN] Kode logo & tulisan JAWA STUDIO berhasil disalin ke clipboard.', 'success');
+        if (statusLeft) statusLeft.textContent = 'Tersalin • Kode logo & tulisan JAWA STUDIO siap ditempel';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(JAWA_LOGO_SNIPPET).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = JAWA_LOGO_SNIPPET;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = JAWA_LOGO_SNIPPET;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    function copyTextFallback(text, doneMsg) {
+      const finish = () => {
+        if (typeof logMsg === 'function') logMsg(doneMsg, 'success');
+        if (statusLeft) statusLeft.textContent = doneMsg;
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          finish();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        finish();
+      }
+    }
+    const btnCopyStudio = $id('btn-copy-studio');
+    if (btnCopyStudio) {
+      btnCopyStudio.addEventListener('click', () => {
+        const currentJw = codeInput ? codeInput.value : DEFAULT_CODE;
+        copyTextFallback(currentJw, '[SALIN] Seluruh kode Jawa Studio (.jw) berhasil disalin.');
+      });
+    }
+
+    const btnCopyLogo = $id('btn-copy-logo');
+    if (btnCopyLogo) btnCopyLogo.addEventListener('click', copyJawaLogoSnippet);
 
     codeInput.value = DEFAULT_CODE;
     syncEditorUI();
